@@ -30,7 +30,7 @@ Build one **Astro 7** site in TypeScript with schema-checked Markdown content co
 | Layer | Choice | Why this, for agents |
 |---|---|---|
 | Framework | **Astro 7**, static output | Content-first, zero JavaScript by default, already used on BuildSpace.tech, official Docs MCP, agent-aware dev server |
-| Language | TypeScript, `astro check` in CI | One command catches broken frontmatter and typos |
+| Language | TypeScript 7 (native `tsc`) with `@astrojs/ts-content-mapper`, run in CI | One command catches broken frontmatter and typos |
 | Content | Astro **content collections** with Zod schemas: `work/*.md`, `experience.yaml`, `index.yaml` | An agent edits a Markdown file and the schema rejects a missing field. No CMS to log into |
 | Styling | Plain CSS with custom properties (`tokens.css`), Astro scoped styles | Matches this concept's CSS, keeps motion native, nothing to configure. Tailwind 4.3 is fine too, but adds a second vocabulary for agents to learn |
 | Fonts | Astro's built-in Fonts API, one sans and one mono, self-hosted | No third-party font requests, no layout shift |

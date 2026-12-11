@@ -4,19 +4,19 @@ A static Astro 7 site. One project, no monorepo, no CMS, no database, no backend
 
 ## Commands
 
-| Command                            | What it does                                                   |
-| ---------------------------------- | -------------------------------------------------------------- |
-| `npm run dev`                      | Dev server on :4321                                            |
-| `npm run check`                    | `astro check`: types, content schemas, Astro files             |
-| `npm run lint` / `npm run format`  | Biome check / fix (`.astro` files are not covered)             |
-| `npm test`                         | SEO checks on the built output (`node --test`); build first    |
-| `npm run build`                    | Static build to `dist/`                                        |
-| `npm run verify`                   | check + lint + build + test. Run before saying you are done    |
-| `npm run shots`                    | Build first, then screenshots into `docs/screenshots/refresh/` |
-| `npm run new:work -- slug "Title"` | Scaffold a project page (see below)                            |
-| `npm run og`                       | Build first, then regenerate `public/og.png` from `site.ts`    |
+| Command                            | What it does                                                           |
+| ---------------------------------- | ---------------------------------------------------------------------- |
+| `npm run dev`                      | Dev server on :4321                                                    |
+| `npm run check`                    | `astro sync` (content schemas) then `tsc` 7 for types, .astro included |
+| `npm run lint` / `npm run format`  | Biome check / fix (`.astro` files are not covered)                     |
+| `npm test`                         | SEO checks on the built output (`node --test`); build first            |
+| `npm run build`                    | Static build to `dist/`                                                |
+| `npm run verify`                   | check + lint + build + test. Run before saying you are done            |
+| `npm run shots`                    | Build first, then screenshots into `docs/screenshots/refresh/`         |
+| `npm run new:work -- slug "Title"` | Scaffold a project page (see below)                                    |
+| `npm run og`                       | Build first, then regenerate `public/og.png` from `site.ts`            |
 
-Node 22.23.4 or newer. `astro dev` and `astro preview` run as managed background servers when an agent is detected: use `npx astro preview status | logs | stop` rather than killing processes.
+Node 22.23.4 or newer (CI uses 24, see `.nvmrc`). Type checking is TypeScript 7 (the native compiler, about 0.5 s) plus `@astrojs/ts-content-mapper`, which teaches `tsc` to read `.astro` files; it needs TypeScript 7.1, so `typescript` is on the 7.1 release candidate until 7.1 ships. `astro check` and `@astrojs/check` are not used. CI is `.github/workflows/ci.yml`: install and `npm run verify`. `astro dev` and `astro preview` run as managed background servers when an agent is detected: use `npx astro preview status | logs | stop` rather than killing processes.
 
 ## Change content
 

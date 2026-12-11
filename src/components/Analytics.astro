@@ -1,6 +1,6 @@
----
-import VercelAnalytics from '@vercel/analytics/astro';
----
+{/* Vercel Web Analytics: cookieless page views, production only. Enable it once in the Vercel project (Analytics tab). */}
+<script>
+  import { inject } from '@vercel/analytics';
 
-{/* Vercel Web Analytics: cookieless page views. Rendered in production only. Enable it once in the Vercel project (Analytics tab). */}
-{import.meta.env.PROD && <VercelAnalytics />}
+  if (import.meta.env.PROD) inject();
+</script>
