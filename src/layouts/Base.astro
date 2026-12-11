@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import Analytics from '../components/Analytics.astro';
+import { site } from '../content/site';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import '../styles/global.css';
@@ -12,34 +13,34 @@ interface Props {
   noindex?: boolean;
 }
 const {
-  title = 'Bryan Eaton · Software engineer and technical founder',
-  description = 'Full-stack engineer and technical founder. Engineering at Gloo, co-founder of Thryve, and the builder behind HouseReels, Bible Reader and Word Hop.',
+  title = `${site.name} · Software engineer and technical founder`,
+  description = site.description,
   noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/og.png', Astro.site);
-const site = Astro.site?.toString();
-const ogAlt = 'Bryan Eaton. Software you can watch work.';
+const siteUrl = Astro.site?.toString();
+const ogAlt = `${site.name}. ${site.headline}`;
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Person',
-      '@id': `${site}#person`,
-      name: 'Bryan Eaton',
-      url: site,
+      '@id': `${siteUrl}#person`,
+      name: site.name,
+      url: siteUrl,
       jobTitle: 'Software engineer',
-      image: new URL('/og.png', Astro.site).toString(),
-      sameAs: ['https://github.com/bryaneaton13', 'https://www.linkedin.com/in/bryan-eaton/'],
+      image: og.toString(),
+      sameAs: site.profiles.map((p) => p.href),
     },
     {
       '@type': 'WebSite',
-      '@id': `${site}#website`,
-      url: site,
-      name: 'Bryan Eaton',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl,
+      name: site.name,
       inLanguage: 'en',
-      publisher: { '@id': `${site}#person` },
+      publisher: { '@id': `${siteUrl}#person` },
     },
   ],
 };
@@ -66,7 +67,7 @@ const graph = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Bryan Eaton" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

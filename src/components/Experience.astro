@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { site } from '../content/site';
 const rows = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
 ---
 
@@ -7,10 +8,7 @@ const rows = (await getCollection('experience')).sort((a, b) => a.data.order - b
   <div class="intro">
     <span class="label">Experience</span>
     <h2 id="exp-title">Gloo &amp; Thryve</h2>
-    <p>
-      I build products end to end: development, architecture, infrastructure, maintenance, customer support and,
-      when it is needed, sales.
-    </p>
+    <p>{site.bio}</p>
   </div>
   <dl class="rows">
     {

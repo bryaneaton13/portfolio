@@ -16,7 +16,9 @@
     "format": "biome check --write .",
     "test": "node --test tests/",
     "verify": "npm run check && npm run lint && npm run build && npm test",
-    "shots": "node scripts/shots.mjs"
+    "shots": "node scripts/shots.mjs",
+    "og": "node scripts/og.mjs",
+    "new:work": "node scripts/new-work.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

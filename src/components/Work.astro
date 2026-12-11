@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 
 const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
-const feature = entries.find((e) => e.data.layout === 'feature');
+const features = entries.filter((e) => e.data.layout === 'feature');
 const cards = entries.filter((e) => e.data.layout === 'card');
 const next = entries.find((e) => e.data.layout === 'next');
 ---
@@ -12,34 +12,36 @@ const next = entries.find((e) => e.data.layout === 'next');
   <h2 id="work-title" class="sr-only">Selected work</h2>
 
   {
-    feature?.data.cover && (
-      <article class="feature reveal">
+    features.map((f, i) => (
+      <article class:list={['feature', 'reveal', { flip: i % 2 === 1 }]}>
         <figure class="frame">
           <Image
-            class="parallax"
-            src={feature.data.cover}
-            alt={feature.data.alt ?? ''}
+            class={i === 0 ? 'parallax' : undefined}
+            src={f.data.cover!}
+            alt={f.data.alt ?? ''}
             widths={[640, 960, 1280]}
             sizes="(min-width: 760px) 60vw, 100vw"
-            loading="eager"
-            style={`object-position:${feature.data.objectPosition}`}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            style={`object-position:${f.data.objectPosition}`}
           />
         </figure>
         <div class="text">
-          <span class="label">{feature.data.kicker}</span>
-          <h3 class="lead">{feature.data.title}</h3>
-          <p>{feature.data.summary}</p>
+          <span class="label">{f.data.kicker}</span>
+          <h3 class="lead">{f.data.title}</h3>
+          <p>{f.data.summary}</p>
           <div class="actions">
-            {feature.data.links.map((l) => (
+            {f.data.links.map((l) => (
               <a class="more press" href={l.href} target="_blank" rel="noopener">{l.label}</a>
             ))}
-            {feature.data.status && <span class="tag">{feature.data.status}</span>}
+            {f.data.status && <span class="tag">{f.data.status}</span>}
           </div>
         </div>
       </article>
-    )
+    ))
   }
 
+  {
+    cards.length > 0 && (
   <div class="pair">
     {
       cards.map((c) => (
@@ -66,6 +68,8 @@ const next = entries.find((e) => e.data.layout === 'next');
       ))
     }
   </div>
+    )
+  }
 
   {
     next && (
@@ -85,6 +89,9 @@ const next = entries.find((e) => e.data.layout === 'next');
   .frame :global(img) { aspect-ratio: 16 / 10; object-fit: cover; }
 
   .feature { display: grid; grid-template-columns: 1.45fr 1fr; gap: var(--s-7); align-items: center; }
+  .feature + .feature { margin-top: var(--s-8); }
+  .feature.flip { grid-template-columns: 1fr 1.45fr; }
+  .feature.flip .frame { order: 2; }
   .feature .frame :global(img) { aspect-ratio: 681 / 404; }
   .text { display: grid; gap: var(--s-3); justify-items: start; }
   .text .lead {
@@ -94,7 +101,7 @@ const next = entries.find((e) => e.data.layout === 'next');
     letter-spacing: -0.045em;
   }
 
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7) var(--s-6); margin-top: var(--s-8); }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--s-7) var(--s-6); margin-top: var(--s-8); }
   .card { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 0; align-content: start; }
   .card .label { margin-top: var(--s-5); }
   .card h3 { margin-top: var(--s-1); }
@@ -113,7 +120,8 @@ const next = entries.find((e) => e.data.layout === 'next');
   .next h3 { margin-top: var(--s-1); font-size: 22px; }
 
   @media (max-width: 760px) {
-    .feature, .pair { grid-template-columns: 1fr; }
+    .feature, .feature.flip, .pair { grid-template-columns: 1fr; }
+    .feature.flip .frame { order: 0; }
     .feature { gap: var(--s-5); }
   }
 </style>

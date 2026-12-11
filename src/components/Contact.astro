@@ -1,8 +1,6 @@
 ---
-const links = [
-  { label: 'LinkedIn', value: 'bryan-eaton', href: 'https://www.linkedin.com/in/bryan-eaton/' },
-  { label: 'GitHub', value: 'bryaneaton13', href: 'https://github.com/bryaneaton13' },
-];
+import { site } from '../content/site';
+const links = site.profiles;
 ---
 
 <section class="wrap section reveal" id="contact" aria-labelledby="contact-title" data-section="contact">
@@ -25,7 +23,7 @@ const links = [
 </section>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); margin-top: var(--s-5); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--s-4); margin-top: var(--s-5); }
   .card { display: grid; gap: var(--s-2); align-content: space-between; min-height: 112px; padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); text-decoration: none; }
   .value { font-size: 22px; letter-spacing: -0.03em; font-weight: 600; color: var(--fg); }
   .soon .value { color: var(--muted); }

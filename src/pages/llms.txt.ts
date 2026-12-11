@@ -1,8 +1,9 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
+import { site } from '../content/site';
 
 /** Plain-text summary for agents and crawlers, built from the same content collections as the page. */
-export const GET: APIRoute = async ({ site }) => {
+export const GET: APIRoute = async () => {
   const [work, experience, index] = await Promise.all([
     getCollection('work'),
     getCollection('experience'),
@@ -10,11 +11,11 @@ export const GET: APIRoute = async ({ site }) => {
   ]);
   const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
   const lines = [
-    '# Bryan Eaton',
+    `# ${site.name}`,
     '',
-    '> Full-stack engineer and technical founder. Engineering at Gloo, co-founder of Thryve.',
+    `> ${site.description}`,
     '',
-    `Site: ${site}`,
+    `Site: ${site.url}/`,
     '',
     '## Work',
     ...work
@@ -40,8 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Contact',
     '- Email: coming soon',
-    '- LinkedIn: https://www.linkedin.com/in/bryan-eaton/',
-    '- GitHub: https://github.com/bryaneaton13',
+    ...site.profiles.map((p) => `- ${p.label}: ${p.href}`),
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

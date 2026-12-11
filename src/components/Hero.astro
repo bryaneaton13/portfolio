@@ -1,26 +1,33 @@
 ---
+import { getCollection } from 'astro:content';
+import { site } from '../content/site';
 import Logo from './Logo.astro';
+
+// The bottom bar lists whatever is in the work collection, so it follows additions and removals.
+const shown = (await getCollection('work'))
+  .filter((w) => w.data.layout !== 'next')
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((w) => w.data.title)
+  .join(' · ');
 ---
 
 <section class="wrap" id="top" aria-labelledby="hero-title">
   <div class="ident">
     <div class="bar">
-      <span class="label">Bryan Eaton · Software studio</span>
+      <span class="label">{site.name} · Software studio</span>
       <span class="label dim hide-sm">Reel 01</span>
     </div>
 
     <div class="center">
       <div class="mark"><Logo animate /></div>
-      <h1 id="hero-title"><span class="sr-only">Bryan Eaton: </span>Software you can watch work.</h1>
-      <p>
-        Full-stack engineer and technical founder. Engineering at Gloo, co-founder of Thryve, and the builder
-        behind HouseReels, Bible Reader and Word Hop.
-      </p>
+      <h1 id="hero-title"><span class="sr-only">{site.name}: </span>{site.headline}</h1>
+      <p class="role">{site.role}</p>
+      <p>{site.intro}</p>
     </div>
 
     <div class="bar">
       <a class="label press" href="#work">Now showing ↓</a>
-      <span class="label dim hide-sm">HouseReels · Word Hop · Bible Reader</span>
+      <span class="label dim hide-sm">{shown}</span>
     </div>
   </div>
 </section>
@@ -44,5 +51,6 @@ import Logo from './Logo.astro';
   .mark { height: clamp(96px, 16vw, 158px); }
   h1 { max-width: 14ch; }
   p { font-size: clamp(16px, 2vw, 19px); max-width: 58ch; text-wrap: balance; }
+  .role { margin: 0 auto; max-width: 64ch; font-weight: 500; color: var(--fg); text-wrap: balance; }
   @media (max-width: 560px) { .hide-sm { display: none; } }
 </style>

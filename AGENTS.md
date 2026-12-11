@@ -4,17 +4,27 @@ A static Astro 7 site. One project, no monorepo, no CMS, no database, no backend
 
 ## Commands
 
-| Command                           | What it does                                                   |
-| --------------------------------- | -------------------------------------------------------------- |
-| `npm run dev`                     | Dev server on :4321                                            |
-| `npm run check`                   | `astro check`: types, content schemas, Astro files             |
-| `npm run lint` / `npm run format` | Biome check / fix (`.astro` files are not covered)             |
-| `npm test`                        | SEO checks on the built output (`node --test`); build first    |
-| `npm run build`                   | Static build to `dist/`                                        |
-| `npm run verify`                  | check + lint + build + test. Run before saying you are done    |
-| `npm run shots`                   | Build first, then screenshots into `docs/screenshots/refresh/` |
+| Command                            | What it does                                                   |
+| ---------------------------------- | -------------------------------------------------------------- |
+| `npm run dev`                      | Dev server on :4321                                            |
+| `npm run check`                    | `astro check`: types, content schemas, Astro files             |
+| `npm run lint` / `npm run format`  | Biome check / fix (`.astro` files are not covered)             |
+| `npm test`                         | SEO checks on the built output (`node --test`); build first    |
+| `npm run build`                    | Static build to `dist/`                                        |
+| `npm run verify`                   | check + lint + build + test. Run before saying you are done    |
+| `npm run shots`                    | Build first, then screenshots into `docs/screenshots/refresh/` |
+| `npm run new:work -- slug "Title"` | Scaffold a project page (see below)                            |
+| `npm run og`                       | Build first, then regenerate `public/og.png` from `site.ts`    |
 
 Node 22.23.4 or newer. `astro dev` and `astro preview` run as managed background servers when an agent is detected: use `npx astro preview status | logs | stop` rather than killing processes.
+
+## Change content
+
+- **Site copy** (name, headline, role line, intro, bio, meta description, contact profiles): `src/content/site.ts`. After changing the name, role or headline, run `npm run build && npm run og`.
+- **Add a project:** `npm run new:work -- my-project "My Project" feature`, add `src/assets/work/my-project.webp`, edit the new file in `src/content/work/`. Layouts: `feature` (large image, alternating sides, in `order`), `card` (grid under the features), `next` (dashed "coming up" strip, no image needed). The hero footer lists the titles automatically.
+- **Edit a project:** change its `src/content/work/<slug>.md`. A missing field or bad URL fails `npm run check`.
+- **Remove a project:** delete its `.md` and its image in `src/assets/work/`. Nothing else references it.
+- **Experience and "Also built":** `experience.yaml` and `index.yaml`, one entry per item.
 
 ## Where things live
 
@@ -22,7 +32,7 @@ Node 22.23.4 or newer. `astro dev` and `astro preview` run as managed background
 - **Components** in `src/components/`, each with its own scoped `<style>`. Page assembly is `src/pages/index.astro`.
 - **Design tokens** in `src/styles/tokens.css` (colour, spacing scale, easing). Use the spacing scale (`--s-1` to `--s-9`); do not add one-off pixel values for layout.
 - **Images** go in `src/assets/work/` and render through Astro `<Image>`. Write alt text in the content file.
-- **Logo** is `src/components/Logo.astro` (inline SVG, "Press fit"). Masters are in `public/brand/`. The favicon is `public/favicon.svg`.
+- **Logo** is `src/components/Logo.astro` (inline SVG, "Press fit"). Masters are in `public/brand/`. The favicon is `public/favicon.svg`. The other three finalists are kept as unused files in `planning/logo-concepts/finalists/`.
 - **Redirects** (old routes, the retired blog host, www to apex) are real 301s in `vercel.json`.
 - **Planning notes** are in `planning/` (not part of the build).
 

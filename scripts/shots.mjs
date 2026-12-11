@@ -2,41 +2,15 @@
 // Starts `astro preview` unless SHOTS_URL points at a running server. Captures with reduced motion emulated,
 // so scroll-linked reveals are visible in full-page images (the same reason `?static` exists).
 // Browser: CHROME_PATH, or the first system Chrome/Chromium found.
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
+import { chromePath, startPreview } from './lib.mjs';
 
 const outDir = process.argv[2] ?? 'docs/screenshots/refresh';
 mkdirSync(outDir, { recursive: true });
 
-const candidates = [
-  process.env.CHROME_PATH,
-  '/usr/bin/chromium',
-  '/usr/bin/google-chrome',
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-].filter(Boolean);
-const executablePath = candidates.find((p) => existsSync(p));
-if (!executablePath) throw new Error('No Chrome or Chromium found. Set CHROME_PATH.');
-
-let startedPreview = false;
-let base = process.env.SHOTS_URL;
-if (!base) {
-  const port = 4329;
-  base = `http://127.0.0.1:${port}`;
-  // Astro 7 can run preview as a managed background process; --background makes that explicit everywhere.
-  execFileSync('npx', ['astro', 'preview', '--background', '--port', String(port), '--host', '127.0.0.1'], {
-    stdio: 'ignore',
-  });
-  startedPreview = true;
-  for (let i = 0; i < 60; i++) {
-    try {
-      if ((await fetch(base)).ok) break;
-    } catch {}
-    await new Promise((r) => setTimeout(r, 250));
-  }
-}
-
-const browser = await chromium.launch({ executablePath });
+const { base, stop } = await startPreview();
+const browser = await chromium.launch({ executablePath: chromePath() });
 const shot = async (name, viewport, opts = {}) => {
   const context = await browser.newContext({
     viewport,
@@ -65,5 +39,5 @@ try {
   await shot('logo-detail', { width: 1440, height: 900 }, { selector: '.ident .mark', scale: 3 });
 } finally {
   await browser.close();
-  if (startedPreview) execFileSync('npx', ['astro', 'preview', 'stop'], { stdio: 'ignore' });
+  stop();
 }

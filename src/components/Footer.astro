@@ -1,10 +1,11 @@
 ---
+import { site } from '../content/site';
 const year = new Date().getFullYear();
 ---
 
 <footer class="wrap">
   <div class="bar">
-    <span>© {year} Bryan Eaton</span>
+    <span>© {year} {site.name} · <a href={site.repo} target="_blank" rel="noopener">Source</a></span>
     <a class="press" href="#top">Back to top ↑</a>
   </div>
 </footer>
