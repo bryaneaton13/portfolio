@@ -9,9 +9,9 @@ A static Astro 7 site. One project, no monorepo, no CMS, no database, no backend
 | `npm run dev`                     | Dev server on :4321                                            |
 | `npm run check`                   | `astro check`: types, content schemas, Astro files             |
 | `npm run lint` / `npm run format` | Biome check / fix (`.astro` files are not covered)             |
-| `npm test`                        | Unit tests (`node --test`, TypeScript runs directly)           |
+| `npm test`                        | SEO checks on the built output (`node --test`); build first    |
 | `npm run build`                   | Static build to `dist/`                                        |
-| `npm run verify`                  | check + lint + test + build. Run before saying you are done    |
+| `npm run verify`                  | check + lint + build + test. Run before saying you are done    |
 | `npm run shots`                   | Build first, then screenshots into `docs/screenshots/refresh/` |
 
 Node 22.23.4 or newer. `astro dev` and `astro preview` run as managed background servers when an agent is detected: use `npx astro preview status | logs | stop` rather than killing processes.
@@ -32,12 +32,14 @@ Node 22.23.4 or newer. `astro dev` and `astro preview` run as managed background
 2. **Respect reduced motion.** Reveals switch off under `prefers-reduced-motion` and under `?static`.
 3. **Motion tokens:** `--ease-out` for arrivals and feedback, `--ease-io` for things that travel. Transform and opacity only. No `transition: all`. Hover effects only inside `@media (hover: hover) and (pointer: fine)`.
 4. **Screenshots:** capture with reduced motion emulated (`npm run shots` does) or add `?static`. A tool that does not scroll sees unrevealed sections as blank.
-5. **No secrets.** Analytics keys are public client keys but still come from env vars (`.env.example`), not code.
+5. **No secrets.** The site needs none. Do not add a key or token to the repo.
 6. **Email is "coming soon"** on purpose. Do not invent an address.
 7. Keep external links `target="_blank" rel="noopener"`.
 
 ## Analytics
 
-- **Vercel Web Analytics**: cookieless page views. Rendered in production only (`src/components/Analytics.astro`). Turn it on once in the Vercel project (Analytics tab). Hobby has no custom events.
-- **PostHog**: optional. Set `PUBLIC_POSTHOG_KEY` (and `PUBLIC_POSTHOG_HOST` for EU) to enable. Sends anonymous `$pageview` and `link_clicked` over the HTTP capture endpoint (`src/scripts/analytics.ts`). No cookies, no person profiles, off for localhost, automated browsers, Do Not Track and Global Privacy Control.
-- Event names follow the home-repo standard (`research/analytics/naming.md`): GA4-safe `object_action` in snake_case. `tests/analytics.test.ts` enforces it. Add events in `analytics-core.ts` terms, not ad hoc.
+**Vercel Web Analytics** only: cookieless page views, rendered in production by `src/components/Analytics.astro`. Turn it on once in the Vercel project (Analytics tab). Hobby has no custom events. There is no other tracker; do not add one without asking.
+
+## SEO
+
+`tests/seo.test.ts` checks the built `dist/`: title and description length, one canonical, Open Graph and Twitter tags, one `h1` and no skipped heading levels, alt text, JSON-LD, `robots.txt`, the sitemap, and a `noindex` 404. Per-page metadata goes through `src/layouts/Base.astro` props (`title`, `description`, `noindex`). The share image is `public/og.png` (1200x630).

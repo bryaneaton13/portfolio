@@ -8,21 +8,40 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  /** Keep a page out of search results (the 404 page). */
+  noindex?: boolean;
 }
 const {
   title = 'Bryan Eaton · Software engineer and technical founder',
   description = 'Full-stack engineer and technical founder. Engineering at Gloo, co-founder of Thryve, and the builder behind HouseReels, Bible Reader and Word Hop.',
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/og.png', Astro.site);
-const person = {
+const site = Astro.site?.toString();
+const ogAlt = 'Bryan Eaton. Software you can watch work.';
+const graph = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Bryan Eaton',
-  url: Astro.site?.toString(),
-  jobTitle: 'Software engineer',
-  sameAs: ['https://github.com/bryaneaton13', 'https://www.linkedin.com/in/bryan-eaton/'],
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site}#person`,
+      name: 'Bryan Eaton',
+      url: site,
+      jobTitle: 'Software engineer',
+      image: new URL('/og.png', Astro.site).toString(),
+      sameAs: ['https://github.com/bryaneaton13', 'https://www.linkedin.com/in/bryan-eaton/'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site}#website`,
+      url: site,
+      name: 'Bryan Eaton',
+      inLanguage: 'en',
+      publisher: { '@id': `${site}#person` },
+    },
+  ],
 };
 ---
 
@@ -42,22 +61,28 @@ const person = {
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#101315" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Bryan Eaton" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <Font cssVariable="--font-sans" preload={[{ weight: 600, style: 'normal' }]} />
     <Font cssVariable="--font-mono" />
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     <Analytics />
   </head>
   <body>

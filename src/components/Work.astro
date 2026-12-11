@@ -8,7 +8,8 @@ const cards = entries.filter((e) => e.data.layout === 'card');
 const next = entries.find((e) => e.data.layout === 'next');
 ---
 
-<section class="wrap section" id="work" aria-label="Selected work" data-section="work">
+<section class="wrap section" id="work" aria-labelledby="work-title" data-section="work">
+  <h2 id="work-title" class="sr-only">Selected work</h2>
 
   {
     feature?.data.cover && (
@@ -26,7 +27,7 @@ const next = entries.find((e) => e.data.layout === 'next');
         </figure>
         <div class="text">
           <span class="label">{feature.data.kicker}</span>
-          <h2>{feature.data.title}</h2>
+          <h3 class="lead">{feature.data.title}</h3>
           <p>{feature.data.summary}</p>
           <div class="actions">
             {feature.data.links.map((l) => (
@@ -86,7 +87,12 @@ const next = entries.find((e) => e.data.layout === 'next');
   .feature { display: grid; grid-template-columns: 1.45fr 1fr; gap: var(--s-7); align-items: center; }
   .feature .frame :global(img) { aspect-ratio: 681 / 404; }
   .text { display: grid; gap: var(--s-3); justify-items: start; }
-  .text h2 { margin-block: 0; }
+  .text .lead {
+    margin-block: 0;
+    font-size: clamp(28px, 4.6vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
 
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7) var(--s-6); margin-top: var(--s-8); }
   .card { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 0; align-content: start; }

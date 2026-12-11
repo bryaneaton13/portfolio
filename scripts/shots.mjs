@@ -46,6 +46,11 @@ const shot = async (name, viewport, opts = {}) => {
   const page = await context.newPage();
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
+  // Lazy images below the fold only load when scrolled near; force them so full-page captures are complete.
+  await page.evaluate(async () => {
+    for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = 'eager';
+    await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+  });
   if (opts.selector) await page.locator(opts.selector).screenshot({ path: `${outDir}/${name}.png` });
   else await page.screenshot({ path: `${outDir}/${name}.png`, fullPage: opts.fullPage ?? false });
   await context.close();

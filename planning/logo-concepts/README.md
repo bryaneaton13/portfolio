@@ -1,7 +1,5 @@
-# Bryan Eaton logo shortlist
+# Logo
 
-Four favorites saved for the next portfolio design pass.
+The chosen mark is **35 · Press fit**, aligned: [35-press-fit-aligned.svg](35-press-fit-aligned.svg). It is implemented in `src/components/Logo.astro`, with masters in `public/brand/`.
 
-| 35 · Press fit | 37 · Soft shoulder | 41 · Pocket signature | 44 · Lean print |
-| --- | --- | --- | --- |
-| [![Press fit](35-press-fit.svg)](35-press-fit.svg) | [![Soft shoulder](37-soft-shoulder.svg)](37-soft-shoulder.svg) | [![Pocket signature](41-pocket-signature.svg)](41-pocket-signature.svg) | [![Lean print](44-lean-print.svg)](44-lean-print.svg) |
+The other 28 explorations (marks 07 to 44, sketch sheets and paired-monogram boards) were removed from this repo. They are in git history before the "Trim the repo" commit, and the shortlist decision is in `mem`.

@@ -38,7 +38,7 @@ Build one **Astro 7** site in TypeScript with schema-checked Markdown content co
 | Logo | Inline SVG component using CSS custom properties for ink and accent, plus a separate simplified favicon | Same technique as the concept page: one source, dark and paper |
 | Motion | CSS first. See the next section | No dependency to review |
 | Contact | `mailto:` plus LinkedIn. **No form** | The current form validates and drops the message. A static site should not need a function to say hello |
-| Analytics | Optional. One privacy-friendly script, following the naming standard in `research/analytics/` | Skip for launch if you do not need it |
+| Analytics | Vercel Web Analytics (decided; PostHog and Plausible dropped) | n/a |
 | Lint and format | Biome 2 (one tool) | Fast, one config file, one command |
 | Package manager | npm, to match BuildSpace.tech | One lockfile, no Turborepo, no workspace layer |
 | Agent surface | `AGENTS.md`, `llms.txt`, markdown twin for each page, JSON-LD `Person` | Agents and crawlers read the site the same way you do |

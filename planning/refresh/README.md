@@ -4,13 +4,13 @@ Planning draft · December 10, 2026 · updated December 11, 2026
 
 ## Decisions so far
 
-- **Direction: Screening Room.** Built as the Astro site on the `refresh/astro-screening-room` branch. The earlier concept pages stay here for reference: [with logo and motion](02-screening-room-logo.html).
+- **Direction: Screening Room.** Built as the Astro site on the `refresh/astro-screening-room` branch. The three concept pages were removed once the site was built (they are in git history).
 - **Logo: 35 · Press fit**, chosen December 11, 2026. The original drawing had three alignment defects (stem 1 unit taller than the bowl, a stem-to-bowl gap of 2 units at the top and 5 at the bottom, and E arms of different lengths because the E mirrors the B). The aligned version is `public/brand/bryan-eaton-mark.svg` and `../logo-concepts/35-press-fit-aligned.svg`. The other shortlisted marks stay in [logo-concepts](../logo-concepts/README.md).
 - **Blog: retired**, not migrated. `blog.bryaneaton.com` redirects to the home page in `vercel.json`. The "Writing" section below is dropped.
 - **Stack: Astro 7, plain CSS, native motion.** See [stack-recommendation.md](stack-recommendation.md).
 - **Hosting: Vercel**, confirmed. Settle the Hobby plan question before launch (see the stack doc).
 - **Email: coming soon.** No address on the site until one exists.
-- **Analytics: on at launch.** Vercel Web Analytics plus optional anonymous PostHog, both cookieless. See `AGENTS.md` in the repo root.
+- **Analytics: on at launch.** Vercel Web Analytics only (cookieless). PostHog was dropped; Plausible was never set up in the old code. See `AGENTS.md` in the repo root.
 
 Build the homepage around three questions a prospective collaborator will have. What has Bryan built? What did he personally own? What would it feel like to work with him? The existing biography has a valuable detail worth keeping: Bryan’s responsibilities have extended from architecture and development through maintenance, customer support and sales. Put one example of that follow-through inside each long-form story.
 
@@ -74,12 +74,6 @@ Use one static-first Astro site with TypeScript, schema-checked Markdown/MDX col
 3. In a future implementation branch, migrate that case, résumé and one blog entry as a vertical slice. Check direct loads, old blog permalink redirects, canonical URLs, social cards, keyboard navigation and contact delivery.
 4. Complete the remaining content and compare a preview against the route inventory. Switch domains only after redirects are verified. Retain the previous deployments and routing record for rollback.
 
-## Three directions to review
+## Directions considered
 
-| Concept | Best fit | Decision to test |
-|---|---|---|
-| [Field Notes](01-field-notes.html) | Editorial profile for a hiring lead or founder who wants to understand Bryan’s judgment. | Can the reader explain the problem and Bryan’s contribution after one spread? Recommended starting point for this portfolio. |
-| **Chosen** · [Screening Room](02-screening-room.html), [with logo and motion](02-screening-room-logo.html) | Image-led studio for prospective clients who want to see a product quickly. | Does the first frame explain the product before someone plays a video? |
-| [Working Index](03-working-index.html) | Compact, expandable directory for technical peers exploring different kinds of work. | Can a visitor find a native app, web system and playable experiment without reading the whole page? |
-
-The concept files embed compressed previews of existing repo assets and open directly from disk. Their copy is illustrative. Confirm release status, credits and image rights again when promoting material to the production site.
+Three concepts were drawn: Field Notes (editorial profile), Screening Room (image-led studio) and Working Index (compact directory). **Screening Room** was chosen and built. The concept pages were removed from the repo; they are in git history.

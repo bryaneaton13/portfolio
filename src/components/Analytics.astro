@@ -2,10 +2,5 @@
 import VercelAnalytics from '@vercel/analytics/astro';
 ---
 
-{/* Vercel Web Analytics: cookieless page views. Enable it once in the Vercel project (Analytics tab). */}
+{/* Vercel Web Analytics: cookieless page views. Rendered in production only. Enable it once in the Vercel project (Analytics tab). */}
 {import.meta.env.PROD && <VercelAnalytics />}
-
-{/* PostHog: only active when PUBLIC_POSTHOG_KEY is set. See src/scripts/analytics.ts and .env.example. */}
-<script>
-  import '../scripts/analytics';
-</script>
