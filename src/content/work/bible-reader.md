@@ -1,8 +1,8 @@
 ---
 
 title: Bible Reader
-kicker: Native app · macOS
-summary: A fast, offline reading desk for Scripture, with search and notes. Written in Rust.
+kicker: Free · macOS
+summary: A Bible reader for the Mac that works offline. Written in Rust, with search, notes and three public-domain translations.
 layout: feature
 order: 2
 cover: ../../assets/work/bible-reader.webp

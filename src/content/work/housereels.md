@@ -1,8 +1,8 @@
 ---
 
 title: HouseReels
-kicker: Featured product · Real estate video
-summary: From listing photos to a vertical video a real estate agent can share.
+kicker: My product · Real estate video
+summary: Turns a listing's photos into a vertical video an agent can post to social media.
 layout: feature
 order: 1
 cover: ../../assets/work/housereels.webp
