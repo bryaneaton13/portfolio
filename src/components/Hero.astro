@@ -1,0 +1,48 @@
+---
+import Logo from './Logo.astro';
+---
+
+<section class="wrap" id="top" aria-labelledby="hero-title">
+  <div class="ident">
+    <div class="bar">
+      <span class="label">Bryan Eaton · Software studio</span>
+      <span class="label dim hide-sm">Reel 01</span>
+    </div>
+
+    <div class="center">
+      <div class="mark"><Logo animate /></div>
+      <h1 id="hero-title">Software you can watch work.</h1>
+      <p>
+        Full-stack engineer and technical founder. Engineering at Gloo, co-founder of Thryve, and the builder
+        behind HouseReels, Bible Reader and Word Hop.
+      </p>
+    </div>
+
+    <div class="bar">
+      <a class="label press" href="#work">Now showing ↓</a>
+      <span class="label dim hide-sm">HouseReels · Word Hop · Bible Reader</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* One padding value on every side, and the content row centred between two matching bars,
+     so the space above the first bar equals the space below the last. */
+  .ident {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: clamp(520px, calc(100svh - 132px), 740px);
+    padding: var(--pad);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: radial-gradient(70% 90% at 50% -10%, #2b3135 0%, transparent 70%), var(--panel);
+    text-align: center;
+  }
+  .bar { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); text-align: left; }
+  .bar a { text-decoration: none; }
+  .center { display: grid; justify-items: center; align-content: center; gap: var(--s-5); padding-block: var(--s-6); }
+  .mark { height: clamp(96px, 16vw, 158px); }
+  h1 { max-width: 14ch; }
+  p { font-size: clamp(16px, 2vw, 19px); max-width: 58ch; text-wrap: balance; }
+  @media (max-width: 560px) { .hide-sm { display: none; } }
+</style>

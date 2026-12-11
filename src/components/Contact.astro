@@ -1,0 +1,38 @@
+---
+const links = [
+  { label: 'LinkedIn', value: 'bryan-eaton', href: 'https://www.linkedin.com/in/bryan-eaton/' },
+  { label: 'GitHub', value: 'bryaneaton13', href: 'https://github.com/bryaneaton13' },
+];
+---
+
+<section class="wrap section reveal" id="contact" aria-labelledby="contact-title" data-section="contact">
+  <span class="label">Contact</span>
+  <h2 id="contact-title">Say hello.</h2>
+  <div class="grid">
+    <div class="card soon" aria-label="Email, coming soon">
+      <span class="label dim">Email</span>
+      <span class="value">Coming soon</span>
+    </div>
+    {
+      links.map((l) => (
+        <a class="card link press" href={l.href} target="_blank" rel="noopener">
+          <span class="label">{l.label}</span>
+          <span class="value">{l.value} <i aria-hidden="true">↗</i></span>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); margin-top: var(--s-5); }
+  .card { display: grid; gap: var(--s-2); align-content: space-between; min-height: 112px; padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); text-decoration: none; }
+  .value { font-size: 22px; letter-spacing: -0.03em; font-weight: 600; color: var(--fg); }
+  .soon .value { color: var(--muted); }
+  i { font-style: normal; display: inline-block; color: var(--gold); transition: transform 0.3s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover { background: var(--panel-2); }
+    .link:hover i { transform: translate(2px, -2px); }
+  }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .card { min-height: 0; gap: var(--s-3); } }
+</style>

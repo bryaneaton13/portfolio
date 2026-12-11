@@ -1,0 +1,40 @@
+---
+import Logo from './Logo.astro';
+const links = [
+  { href: '#work', label: 'Work' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#index', label: 'Index' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="wrap top">
+  <a class="brand press" href="#top" aria-label="Bryan Eaton, back to top">
+    <span class="mark"><Logo /></span>
+    <span class="name">Bryan Eaton</span>
+  </a>
+  <nav aria-label="Primary">
+    {links.map((l) => <a class="press" href={l.href}>{l.label}</a>)}
+  </nav>
+</header>
+
+<style>
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-block: var(--s-5) var(--s-4);
+  }
+  .brand { display: flex; align-items: center; gap: var(--s-3); color: var(--fg); text-decoration: none; font-weight: 600; letter-spacing: -0.02em; }
+  .mark { display: block; height: 30px; }
+  .name { white-space: nowrap; }
+  /* The negative margin lines the last link's text up with the page edge; the hover pill hangs outside it. */
+  nav { display: flex; gap: var(--s-1); margin-inline-end: calc(var(--s-3) * -1); }
+  nav a { color: var(--fg); text-decoration: none; padding: var(--s-2) var(--s-3); border-radius: 999px; font-size: 14px; }
+  @media (hover: hover) and (pointer: fine) { nav a:hover { background: var(--panel-2); } }
+  @media (max-width: 600px) {
+    .top { flex-wrap: wrap; row-gap: var(--s-2); }
+    nav { width: 100%; margin-inline: calc(var(--s-3) * -1); }
+  }
+</style>

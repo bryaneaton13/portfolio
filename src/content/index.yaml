@@ -1,0 +1,43 @@
+- id: versebar
+  name: VerseBar
+  order: 1
+  type: Native
+  summary: The daily verse in the macOS menu bar.
+  href: "https://github.com/bryaneaton13/versebar"
+- id: bible-api
+  name: Bible API
+  order: 2
+  type: Web
+  summary: The shared service behind the reader and the daily verse.
+- id: versescapes
+  name: VerseScapes
+  order: 3
+  type: Video
+  summary: Scenery films for Scripture.
+- id: trellis
+  name: Trellis
+  order: 4
+  type: Web
+  summary: A static-site kit for small-business clients.
+- id: html-studio
+  name: HTML Studio
+  order: 5
+  type: Tool
+  summary: An SVG studio with reusable icon packs.
+- id: mem
+  name: mem
+  order: 6
+  type: CLI
+  summary: Cross-project memory for coding agents.
+- id: markdown-viewer
+  name: Markdown Viewer
+  order: 7
+  type: Native
+  summary: A fast Markdown viewer for Mac, built with GPUI.
+  href: "https://github.com/bryaneaton13/markdown-viewer"
+- id: runbar
+  name: RunBar
+  order: 8
+  type: Native
+  summary: GitHub Actions in the macOS menu bar.
+  href: "https://github.com/bryaneaton13/gh-actions-runbar"
