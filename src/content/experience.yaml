@@ -2,6 +2,8 @@
   label: Gloo
   order: 1
   text: Engineering at Gloo.
+  items:
+    - { name: gloo.com, href: "https://gloo.com/" }
 - id: cofounder
   label: Co-founder
   order: 2

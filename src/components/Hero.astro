@@ -9,6 +9,11 @@ const shown = (await getCollection('work'))
   .sort((a, b) => a.data.order - b.data.order)
   .map((w) => w.data.title)
   .join(' · ');
+
+// Link the employer's name where the intro mentions it.
+const { name: employer, href: employerHref } = site.employer;
+const at = site.intro.indexOf(employer);
+const [before, after] = at < 0 ? [site.intro, ''] : [site.intro.slice(0, at), site.intro.slice(at + employer.length)];
 ---
 
 <section class="wrap" id="top" aria-labelledby="hero-title">
@@ -27,7 +32,7 @@ const shown = (await getCollection('work'))
       <button type="button" class="mark press" aria-label="Flip a letter of the logo"><Logo animate /></button>
       <h1 id="hero-title"><span class="sr-only">{site.name}: </span>{site.headline}</h1>
       <p class="role">{site.role}</p>
-      <p>{site.intro}</p>
+      <p>{before}{at >= 0 && <a href={employerHref} target="_blank" rel="noopener">{employer}</a>}{after}</p>
     </div>
 
     <div class="bar">

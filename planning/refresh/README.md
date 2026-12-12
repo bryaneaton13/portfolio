@@ -8,7 +8,7 @@ Planning draft · December 10, 2026 · updated December 11, 2026
 - **Logo: 35 · Press fit**, chosen December 11, 2026. The original drawing had three alignment defects (stem 1 unit taller than the bowl, a stem-to-bowl gap of 2 units at the top and 5 at the bottom, and E arms of different lengths because the E mirrors the B). The aligned version is `public/brand/bryan-eaton-mark.svg` and `../logo-concepts/35-press-fit-aligned.svg`. The other shortlisted marks stay in [logo-concepts](../logo-concepts/README.md).
 - **Blog: retired**, not migrated. `blog.bryaneaton.com` redirects to the home page in `vercel.json`. The "Writing" section below is dropped.
 - **Stack: Astro 7, plain CSS, native motion.** See [stack-recommendation.md](stack-recommendation.md).
-- **Hosting: Vercel**, confirmed. Settle the Hobby plan question before launch (see the stack doc).
+- **Hosting: Vercel Hobby**, confirmed December 11, 2026. The portfolio is not commercial use, so it stays on the Hobby plan.
 - **Email: coming soon.** No address on the site until one exists.
 - **Analytics: on at launch.** Vercel Web Analytics only (cookieless). PostHog was dropped; Plausible was never set up in the old code. See `AGENTS.md` in the repo root.
 

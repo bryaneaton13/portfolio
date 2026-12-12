@@ -31,6 +31,7 @@ const graph = {
       name: site.name,
       url: siteUrl,
       jobTitle: 'Software engineer',
+      worksFor: { '@type': 'Organization', name: site.employer.name, url: site.employer.href },
       image: og.toString(),
       sameAs: site.profiles.map((p) => p.href),
     },
