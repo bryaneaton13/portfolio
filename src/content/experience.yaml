@@ -1,0 +1,25 @@
+- id: gloo
+  label: Gloo
+  order: 1
+  text: Engineering at Gloo.
+  items:
+    - { name: gloo.com, href: "https://gloo.com/" }
+- id: cofounder
+  label: Co-founder
+  order: 2
+  items:
+    - { name: Thryve, href: "https://www.thryve.io/" }
+    - { name: Stitched Story, href: "https://www.learn.stitchedstory.com/" }
+    - { name: HR Vids, href: "https://www.hrvids.com/" }
+    - { name: Talking Stick, href: "http://www.talkingstick.tv" }
+- id: contract
+  label: Contract work
+  order: 3
+  items:
+    - { name: Zum Media, href: "https://www.zummedia.com/" }
+    - { name: Wycliffe, href: "https://www.wycliffe.org/" }
+    - { name: Cru, href: "https://www.cru.org/" }
+    - { name: Tribl, href: "https://www.tribl.com/" }
+    - { name: Graphium Health, href: "https://graphiumhealth.com/" }
+    - { name: FieldMed, href: "https://fieldmed.com/" }
+    - { name: Coachee }

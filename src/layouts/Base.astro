@@ -1,0 +1,98 @@
+---
+import { Font } from 'astro:assets';
+import Analytics from '../components/Analytics.astro';
+import { site } from '../content/site';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Keep a page out of search results (the 404 page). */
+  noindex?: boolean;
+}
+const {
+  title = `${site.name} · Software engineer and technical founder`,
+  description = site.description,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.png', Astro.site);
+const siteUrl = Astro.site?.toString();
+const ogAlt = `${site.name}. ${site.headline}`;
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}#person`,
+      name: site.name,
+      url: siteUrl,
+      jobTitle: 'Software engineer',
+      worksFor: { '@type': 'Organization', name: site.employer.name, url: site.employer.href },
+      image: og.toString(),
+      sameAs: site.profiles.map((p) => p.href),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl,
+      name: site.name,
+      inLanguage: 'en',
+      publisher: { '@id': `${siteUrl}#person` },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- `?static` or reduced motion shows every section with no scroll-linked animation (for screenshots and agents).
+         `seen` stops the logo entrance from replaying within a session. -->
+    <script is:inline>
+      if (/[?&]static/.test(location.search)) document.documentElement.classList.add('static');
+      try {
+        if (sessionStorage.getItem('be-intro')) document.documentElement.classList.add('seen');
+        else sessionStorage.setItem('be-intro', '1');
+      } catch (e) {}
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#101315" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    <Font cssVariable="--font-sans" preload={[{ weight: 600, style: 'normal' }]} />
+    <Font cssVariable="--font-mono" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to content</a>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import { site } from '../content/site';
+const rows = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="wrap section exp reveal" id="experience" aria-labelledby="exp-title" data-section="experience">
+  <div class="intro">
+    <span class="label">Experience</span>
+    <h2 id="exp-title">Gloo &amp; Thryve</h2>
+    <p>{site.bio}</p>
+  </div>
+  <dl class="rows">
+    {
+      rows.map((r) => (
+        <div class="row">
+          <dt class="label">{r.data.label}</dt>
+          <dd>
+            {r.data.text && <p>{r.data.text}</p>}
+            {r.data.items.length > 0 && (
+              <ul>
+                {r.data.items.map((i) => (
+                  <li>{i.href ? <a href={i.href} target="_blank" rel="noopener">{i.name}</a> : i.name}</li>
+                ))}
+              </ul>
+            )}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .exp { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s-8); align-items: start; }
+  .intro h2 { margin-top: var(--s-3); }
+  .row { display: grid; grid-template-columns: 140px 1fr; gap: var(--s-4); padding-block: var(--s-4); border-top: 1px solid var(--line); }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  .row .label { padding-top: 3px; }
+  dd { margin: 0; }
+  dd p { max-width: none; color: var(--fg); }
+  ul { display: grid; gap: var(--s-2); }
+  li { color: var(--fg); }
+  li a { color: var(--fg); text-decoration-color: var(--line); transition: text-decoration-color 0.2s var(--ease-out), color 0.2s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { li a:hover { color: var(--gold); text-decoration-color: var(--gold); } }
+  @media (max-width: 760px) {
+    .exp { grid-template-columns: 1fr; gap: var(--s-6); }
+    .row { grid-template-columns: 1fr; gap: var(--s-1); }
+  }
+</style>

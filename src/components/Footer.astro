@@ -1,0 +1,17 @@
+---
+import { site } from '../content/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="wrap">
+  <div class="bar">
+    <span>© {year} {site.name} · <a href={site.repo} target="_blank" rel="noopener">Source</a></span>
+    <a class="press" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<style>
+  footer { margin-top: var(--section); padding-bottom: var(--s-7); }
+  .bar { display: flex; justify-content: space-between; gap: var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  a { color: var(--fg); text-decoration: none; }
+</style>

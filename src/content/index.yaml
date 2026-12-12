@@ -1,0 +1,48 @@
+- id: versebar
+  name: VerseBar
+  order: 1
+  type: Native
+  summary: Today's Bible verse in the Mac menu bar. Free, no account.
+  image: ../assets/index/versebar.webp
+  alt: The VerseBar menu panel showing the verse of the day, Philippians 2:13 in the NIV, as an illustrated verse image with Copy and Read in Context buttons.
+- id: bible-api
+  name: Bible API
+  order: 2
+  type: Web
+  summary: A small cached API that feeds my verse apps, so they do not each call YouVersion.
+- id: versescapes
+  name: VerseScapes
+  order: 3
+  type: Video
+  summary: Bible verses over animated scenery with soft piano. A YouTube channel first.
+- id: trellis
+  name: Trellis
+  order: 4
+  type: Web
+  summary: The tooling I use to build and check many small client websites.
+- id: html-studio
+  name: HTML Studio
+  order: 5
+  type: Tool
+  summary: A local gallery of flyers, cards and one-pagers, plus an SVG workbench with icon packs.
+- id: mem
+  name: mem
+  order: 6
+  type: CLI
+  summary: Shared memory for coding agents across my machines. One database, full-text search.
+- id: markdown-viewer
+  name: Markdown Viewer
+  order: 7
+  type: Native
+  summary: A fast Markdown viewer for Mac, built with GPUI.
+  image: ../assets/index/markdown-viewer.webp
+  alt: Markdown Viewer in dark mode, with a folder tree on the left and a rendered Welcome document with find highlighting on the right.
+  href: "https://github.com/bryaneaton13/markdown-viewer"
+- id: runbar
+  name: RunBar
+  order: 8
+  type: Native
+  summary: GitHub Actions status in the Mac menu bar.
+  image: ../assets/index/runbar.webp
+  alt: The RunBar menu panel listing a pinned deploy, two running jobs and recent GitHub Actions runs with their status.
+  href: "https://github.com/bryaneaton13/gh-actions-runbar"

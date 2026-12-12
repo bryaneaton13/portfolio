@@ -1,0 +1,289 @@
+---
+import { getCollection } from 'astro:content';
+import { site } from '../content/site';
+import Logo from './Logo.astro';
+
+// The bottom bar lists whatever is in the work collection, so it follows additions and removals.
+const shown = (await getCollection('work'))
+  .filter((w) => w.data.layout !== 'next')
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((w) => w.data.title)
+  .join(' · ');
+
+// Link the employer's name where the intro mentions it.
+const { name: employer, href: employerHref } = site.employer;
+const at = site.intro.indexOf(employer);
+const [before, after] = at < 0 ? [site.intro, ''] : [site.intro.slice(0, at), site.intro.slice(at + employer.length)];
+---
+
+<section class="wrap" id="top" aria-labelledby="hero-title">
+  <div class="ident" data-hero-fx>
+    <!-- Pointer light, only on fine pointers with motion allowed (see the script). Decorative, so hidden by default. -->
+    <div class="fx" aria-hidden="true">
+      <div class="spot"><div class="dots"></div></div>
+      <div class="rim"><div class="glow"></div></div>
+    </div>
+
+    <div class="bar">
+      <span class="label">{site.name}</span>
+    </div>
+
+    <div class="center">
+      <button type="button" class="mark press" aria-label="Flip a letter of the logo"><Logo animate /></button>
+      <h1 id="hero-title"><span class="sr-only">{site.name}: </span>{site.headline}</h1>
+      <p class="role">{site.role}</p>
+      <p>{before}{at >= 0 && <a href={employerHref} target="_blank" rel="noopener">{employer}</a>}{after}</p>
+    </div>
+
+    <div class="bar">
+      <a class="label press cta" href="#work">Selected work <span class="arrow">↓</span></a>
+      <span class="label dim hide-sm">{shown}</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* One padding value on every side, and the content row centred between two matching bars,
+     so the space above the first bar equals the space below the last. */
+  .ident {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: clamp(520px, calc(100svh - 132px), 740px);
+    padding: var(--pad);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: radial-gradient(70% 90% at 50% -10%, #2b3135 0%, transparent 70%), var(--panel);
+    text-align: center;
+  }
+  .bar { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); text-align: left; }
+  .bar a { text-decoration: none; }
+  .center { display: grid; justify-items: center; align-content: center; gap: var(--s-5); padding-block: var(--s-6); }
+  .mark {
+    height: clamp(96px, 16vw, 158px);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1 { max-width: 14ch; }
+  p { font-size: clamp(16px, 2vw, 19px); max-width: 58ch; text-wrap: balance; }
+  .role { margin: 0 auto; max-width: 64ch; font-weight: 500; color: var(--fg); text-wrap: balance; }
+  @media (max-width: 560px) { .hide-sm { display: none; } }
+
+  /* Pointer light. The script moves .spot, .dots and .glow with transforms only; everything else is static.
+     .spot is a soft lamp with a gold dot grid inside it. .dots counter-moves by the grid remainder so the dots
+     stay pinned to the panel while the lamp slides over them. .rim masks .glow down to the 1px border. */
+  .fx {
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .spot, .rim {
+    opacity: 0;
+    transition: opacity 250ms var(--ease-out);
+  }
+  .ident.on .spot, .ident.on .rim { opacity: 1; transition-duration: 500ms; }
+  .spot, .glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .spot {
+    width: 560px;
+    height: 560px;
+    overflow: hidden;
+    background: radial-gradient(closest-side, rgb(244 241 233 / 0.07), transparent);
+    -webkit-mask-image: radial-gradient(closest-side, #000 15%, transparent);
+    mask-image: radial-gradient(closest-side, #000 15%, transparent);
+  }
+  .dots {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% + 24px);
+    height: calc(100% + 24px);
+    background-image: radial-gradient(circle, rgb(234 202 135 / 0.45) 1px, transparent 1.6px);
+    background-size: 24px 24px;
+  }
+  .rim {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .glow {
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(closest-side, rgb(234 202 135 / 0.95), rgb(226 102 75 / 0.45) 55%, transparent);
+  }
+
+  .arrow { display: inline-block; transition: transform 200ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .cta:hover .arrow { transform: translateY(3px); }
+  }
+</style>
+
+<script>
+  // Click the logo: the 3 of the B turns a full revolution left to right, the next click turns the E, the third
+  // turns the stem top to bottom, then it starts over. The squashed axis follows cos(angle): a flattened rotateY
+  // (or rotateX for the stem) that SVG renders the same in every browser.
+  // Keyframes are spaced evenly in angle; the effect's easing shapes the speed.
+  const mark = document.querySelector<HTMLButtonElement>('.ident .mark');
+  if (mark) {
+    const parts = [
+      { el: mark.querySelector('.f1'), axis: 'x' },
+      { el: mark.querySelector('.f2'), axis: 'x' },
+      { el: mark.querySelector('.f3'), axis: 'y' },
+    ] as const;
+    const calm =
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.classList.contains('static');
+    const N = 32;
+    const turn = (axis: 'x' | 'y'): Keyframe[] =>
+      Array.from({ length: N + 1 }, (_, i) => {
+        const p = i / N;
+        const lift = (1 + 0.06 * Math.sin(p * Math.PI)).toFixed(4); // rises slightly off the page mid-turn
+        const spin = (Math.cos(p * 2 * Math.PI) * Number(lift)).toFixed(4);
+        return { transform: axis === 'x' ? `scale(${spin}, ${lift})` : `scale(${lift}, ${spin})` };
+      });
+    const turns = { x: turn('x'), y: turn('y') };
+    const dip: Keyframe[] = [{ opacity: 1 }, { opacity: 0.35 }, { opacity: 1 }];
+    let next = 0;
+
+    mark.addEventListener('click', () => {
+      const { el, axis } = parts[next];
+      if (!el || el.getAnimations().some((a) => a.playState === 'running')) return;
+      next = (next + 1) % parts.length;
+      if (calm) el.animate(dip, { duration: 300, easing: 'ease' });
+      else el.animate(turns[axis], { duration: 900, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
+    });
+  }
+
+  // Spring-smoothed pointer tracking for the hero: a lamp with a dot grid, a border glow, and the two logo
+  // halves drifting at different depths. Skipped on touch, under reduced motion and under ?static.
+  const root = document.querySelector<HTMLElement>('[data-hero-fx]');
+  const allowed =
+    matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    !document.documentElement.classList.contains('static');
+
+  if (root && allowed) {
+    const q = (s: string) => root.querySelector<HTMLElement | SVGElement>(s);
+    const spot = q('.spot');
+    const dots = q('.dots');
+    const glow = q('.glow');
+    const d1 = q('.d1');
+    const d2 = q('.d2');
+
+    const SPOT = 280; // half of .spot
+    const GLOW = 220; // half of .glow
+    const GRID = 24; // .dots background-size
+
+    // Semi-implicit Euler spring. Near-critical for the light, a touch of bounce for the logo.
+    type Spring = { x: number; v: number; t: number; k: number; c: number };
+    const spring = (k: number, c: number): Spring => ({ x: 0, v: 0, t: 0, k, c });
+    const step = (s: Spring, dt: number) => {
+      s.v += (s.k * (s.t - s.x) - s.c * s.v) * dt;
+      s.x += s.v * dt;
+    };
+    const settled = (s: Spring, eps: number) => Math.abs(s.v) < eps && Math.abs(s.t - s.x) < eps;
+
+    const px = spring(260, 32);
+    const py = spring(260, 32);
+    const lx = spring(140, 18);
+    const ly = spring(140, 18);
+
+    let rect = root.getBoundingClientRect();
+    let cx = 0;
+    let cy = 0;
+    let inside = false;
+    let raf = 0;
+    let last = 0;
+
+    const aim = () => {
+      px.t = cx - rect.left;
+      py.t = cy - rect.top;
+      lx.t = inside ? Math.max(-1, Math.min(1, (px.t / rect.width) * 2 - 1)) : 0;
+      ly.t = inside ? Math.max(-1, Math.min(1, (py.t / rect.height) * 2 - 1)) : 0;
+    };
+
+    const paint = () => {
+      const x = px.x;
+      const y = py.x;
+      const mod = (n: number) => ((n % GRID) + GRID) % GRID;
+      if (spot) spot.style.transform = `translate3d(${x - SPOT}px, ${y - SPOT}px, 0)`;
+      if (dots) dots.style.transform = `translate3d(${-mod(x - SPOT)}px, ${-mod(y - SPOT)}px, 0)`;
+      if (glow) glow.style.transform = `translate3d(${x - GLOW}px, ${y - GLOW}px, 0)`;
+      // SVG user units (about 2.2 screen px each at hero size). The E sits "closer", so it travels further.
+      if (d1) d1.style.transform = `translate(${lx.x * 1.2}px, ${ly.x * 0.8}px)`;
+      if (d2) d2.style.transform = `translate(${lx.x * 2.8}px, ${ly.x * 1.6}px)`;
+    };
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 1 / 30);
+      last = now;
+      for (const s of [px, py, lx, ly]) step(s, dt);
+      paint();
+      if (settled(px, 0.05) && settled(py, 0.05) && settled(lx, 0.001) && settled(ly, 0.001)) {
+        raf = 0;
+        return;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const run = () => {
+      if (raf) return;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    };
+
+    root.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      rect = root.getBoundingClientRect();
+      cx = e.clientX;
+      cy = e.clientY;
+      inside = true;
+      aim();
+      // Start the light under the cursor instead of flying in from the last spot.
+      px.x = px.t;
+      py.x = py.t;
+      px.v = py.v = 0;
+      root.classList.add('on');
+      run();
+    });
+    root.addEventListener('pointermove', (e) => {
+      if (!inside) return;
+      cx = e.clientX;
+      cy = e.clientY;
+      aim();
+      run();
+    });
+    root.addEventListener('pointerleave', () => {
+      inside = false;
+      root.classList.remove('on');
+      aim();
+      run();
+    });
+    // Scrolling moves the panel under a still cursor without a pointermove.
+    const remeasure = () => {
+      if (!inside) return;
+      rect = root.getBoundingClientRect();
+      aim();
+      run();
+    };
+    addEventListener('scroll', remeasure, { passive: true });
+    addEventListener('resize', remeasure, { passive: true });
+  }
+</script>

@@ -1,5 +1,24 @@
 {
-  "github": {
-    "silent": true
-  }
+  "github": { "silent": true },
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "blog.bryaneaton.com" }],
+      "destination": "https://bryaneaton.com",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.bryaneaton.com" }],
+      "destination": "https://bryaneaton.com/$1",
+      "permanent": true
+    },
+    { "source": "/apps", "destination": "/#work", "permanent": true },
+    { "source": "/apps/(.*)", "destination": "/#work", "permanent": true },
+    { "source": "/resume", "destination": "/#experience", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true },
+    { "source": "/api(.*)", "destination": "/", "permanent": true }
+  ]
 }

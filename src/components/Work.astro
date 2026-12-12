@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+
+const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const features = entries.filter((e) => e.data.layout === 'feature');
+const cards = entries.filter((e) => e.data.layout === 'card');
+const next = entries.find((e) => e.data.layout === 'next');
+---
+
+<section class="wrap section" id="work" aria-labelledby="work-title" data-section="work">
+  <h2 id="work-title" class="sr-only">Selected work</h2>
+
+  {
+    features.map((f, i) => (
+      <article class:list={['feature', 'reveal', { flip: i % 2 === 1 }]}>
+        <figure class="frame">
+          <Image
+            class={i === 0 ? 'parallax' : undefined}
+            src={f.data.cover!}
+            alt={f.data.alt ?? ''}
+            widths={[640, 960, 1280]}
+            sizes="(min-width: 760px) 60vw, 100vw"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            style={`object-position:${f.data.objectPosition}`}
+          />
+        </figure>
+        <div class="text">
+          <div class="kicker">
+            {f.data.logo && <Image class="logo" src={f.data.logo} alt={f.data.logoAlt ?? ''} width={96} height={96} />}
+            <span class="label">{f.data.kicker}</span>
+          </div>
+          <h3 class="lead">{f.data.title}</h3>
+          <p>{f.data.summary}</p>
+          <div class="actions">
+            {f.data.links.map((l) => (
+              <a class="more press" href={l.href} target="_blank" rel="noopener">{l.label}</a>
+            ))}
+            {f.data.status && <span class="tag">{f.data.status}</span>}
+          </div>
+        </div>
+      </article>
+    ))
+  }
+
+  {
+    cards.length > 0 && (
+  <div class="pair">
+    {
+      cards.map((c) => (
+        <article class="card reveal">
+          <figure class="frame">
+            <Image
+              src={c.data.cover!}
+              alt={c.data.alt ?? ''}
+              widths={[560, 840, 1120]}
+              sizes="(min-width: 760px) 50vw, 100vw"
+              loading="lazy"
+              style={`object-position:${c.data.objectPosition}`}
+            />
+          </figure>
+          <div class="kicker">
+            {c.data.logo && <Image class="logo" src={c.data.logo} alt={c.data.logoAlt ?? ''} width={96} height={96} />}
+            <span class="label">{c.data.kicker}</span>
+          </div>
+          <h3>{c.data.title}</h3>
+          <p>{c.data.summary}</p>
+          <div class="actions">
+            {c.data.links.map((l) => (
+              <a class="more press" href={l.href} target="_blank" rel="noopener">{l.label}</a>
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+    )
+  }
+
+  {
+    next && (
+      <div class="next reveal">
+        <div>
+          <span class="label">{next.data.kicker}</span>
+          <h3>{next.data.title}</h3>
+        </div>
+        <p>{next.data.summary}</p>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .frame { position: relative; overflow: hidden; border-radius: var(--radius); background: #0a0c0d; border: 1px solid var(--line); }
+  .frame :global(img) { aspect-ratio: 16 / 10; object-fit: cover; }
+
+  .feature { display: grid; grid-template-columns: 1.45fr 1fr; gap: var(--s-7); align-items: center; }
+  .feature + .feature { margin-top: var(--s-8); }
+  .feature.flip { grid-template-columns: 1fr 1.45fr; }
+  .feature.flip .frame { order: 2; }
+  .feature .frame :global(img) { aspect-ratio: 681 / 404; }
+  .kicker { display: flex; align-items: center; gap: var(--s-3); }
+  .logo { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--line); }
+  .text { display: grid; gap: var(--s-3); justify-items: start; }
+  .text .lead {
+    margin-block: 0;
+    font-size: clamp(28px, 4.6vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
+
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--s-7) var(--s-6); margin-top: var(--s-8); }
+  .card { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 0; align-content: start; }
+  .card .kicker { margin-top: var(--s-5); }
+  .card h3 { margin-top: var(--s-1); }
+  .card p { margin-top: var(--s-2); }
+  .card .actions { margin-top: var(--s-4); }
+  .card .frame :global(img) { transition: transform 0.6s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .card:hover .frame :global(img) { transform: scale(1.035); } }
+
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+  .more { display: inline-flex; font-weight: 600; text-decoration: none; }
+  .more::after { content: '↗'; margin-left: var(--s-2); transition: transform 0.3s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .more:hover::after { transform: translate(2px, -2px); } }
+  .tag { font: 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px var(--s-3); }
+
+  .next { margin-top: var(--s-8); display: flex; justify-content: space-between; align-items: center; gap: var(--s-5); flex-wrap: wrap; padding: var(--s-5) var(--s-6); border: 1px dashed var(--line); border-radius: var(--radius); }
+  .next h3 { margin-top: var(--s-1); font-size: 22px; }
+
+  @media (max-width: 760px) {
+    .feature, .feature.flip, .pair { grid-template-columns: 1fr; }
+    .feature.flip .frame { order: 0; }
+    .feature { gap: var(--s-5); }
+  }
+</style>
