@@ -1,5 +1,5 @@
 // Regenerates public/og.png (1200x630) from src/content/site.ts and the on-dark logo master.
-// Usage: `npm run build && npm run og`. It uses the built site's fonts, so build first.
+// Usage: `bun run build && bun run og`. It uses the built site's fonts, so build first.
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { site } from '../src/content/site.ts';

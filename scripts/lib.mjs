@@ -20,7 +20,7 @@ export async function startPreview(port = 4329) {
   if (process.env.SHOTS_URL) return { base: process.env.SHOTS_URL, stop() {} };
   const base = `http://127.0.0.1:${port}`;
   // Astro 7 runs preview as a managed background process under agents; --background makes that explicit everywhere.
-  execFileSync('npx', ['astro', 'preview', '--background', '--port', String(port), '--host', '127.0.0.1'], {
+  execFileSync('bunx', ['astro', 'preview', '--background', '--port', String(port), '--host', '127.0.0.1'], {
     stdio: 'ignore',
   });
   for (let i = 0; i < 60; i++) {
@@ -29,5 +29,5 @@ export async function startPreview(port = 4329) {
     } catch {}
     await new Promise((r) => setTimeout(r, 250));
   }
-  return { base, stop: () => execFileSync('npx', ['astro', 'preview', 'stop'], { stdio: 'ignore' }) };
+  return { base, stop: () => execFileSync('bunx', ['astro', 'preview', 'stop'], { stdio: 'ignore' }) };
 }

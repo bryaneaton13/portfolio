@@ -16,5 +16,5 @@ dist
 *.log
 tmp/
 
-# review screenshots (npm run shots)
+# review screenshots (bun run shots)
 docs/screenshots/

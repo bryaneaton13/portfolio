@@ -39,7 +39,7 @@ const rows = (await getCollection('experience')).sort((a, b) => a.data.order - b
   .row .label { padding-top: 3px; }
   dd { margin: 0; }
   dd p { max-width: none; color: var(--fg); }
-  ul { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); }
+  ul { display: grid; gap: var(--s-2); }
   li { color: var(--fg); }
   li a { color: var(--fg); text-decoration-color: var(--line); transition: text-decoration-color 0.2s var(--ease-out), color 0.2s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) { li a:hover { color: var(--gold); text-decoration-color: var(--gold); } }

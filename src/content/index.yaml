@@ -3,7 +3,8 @@
   order: 1
   type: Native
   summary: Today's Bible verse in the Mac menu bar. Free, no account.
-  href: "https://github.com/bryaneaton13/versebar"
+  image: ../assets/index/versebar.webp
+  alt: The VerseBar menu panel showing the verse of the day, Philippians 2:13 in the NIV, as an illustrated verse image with Copy and Read in Context buttons.
 - id: bible-api
   name: Bible API
   order: 2
@@ -34,10 +35,14 @@
   order: 7
   type: Native
   summary: A fast Markdown viewer for Mac, built with GPUI.
+  image: ../assets/index/markdown-viewer.webp
+  alt: Markdown Viewer in dark mode, with a folder tree on the left and a rendered Welcome document with find highlighting on the right.
   href: "https://github.com/bryaneaton13/markdown-viewer"
 - id: runbar
   name: RunBar
   order: 8
   type: Native
   summary: GitHub Actions status in the Mac menu bar.
+  image: ../assets/index/runbar.webp
+  alt: The RunBar menu panel listing a pinned deploy, two running jobs and recent GitHub Actions runs with their status.
   href: "https://github.com/bryaneaton13/gh-actions-runbar"

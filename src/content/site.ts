@@ -1,7 +1,7 @@
 /**
  * Site-wide copy, in one place. Edit here; the hero, meta tags, structured data, llms.txt, contact and footer
  * all read from it. Projects live in `work/*.md` instead (see AGENTS.md). After changing `name`, `role` or
- * `headline`, regenerate the share image with `npm run og`.
+ * `headline`, regenerate the share image with `bun run og`.
  */
 export const site = {
   name: 'Bryan Eaton',
@@ -20,6 +20,6 @@ export const site = {
   profiles: [
     { label: 'LinkedIn', value: 'bryan-eaton', href: 'https://www.linkedin.com/in/bryan-eaton/' },
     { label: 'GitHub', value: 'bryaneaton13', href: 'https://github.com/bryaneaton13' },
-    { label: 'StackBlitz', value: 'bryaneaton13', href: 'https://stackblitz.com/@bryaneaton13' },
+    { label: 'X (Twitter)', value: 'bryaneaton131', href: 'https://x.com/bryaneaton131' },
   ],
 };

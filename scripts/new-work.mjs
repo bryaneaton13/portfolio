@@ -1,10 +1,10 @@
-// Scaffolds a project page: `npm run new:work -- my-project "My Project" [feature|card|next]`.
-// Then drop a screenshot in src/assets/work/, point `cover` at it, fill in the text, and run `npm run verify`.
+// Scaffolds a project page: `bun run new:work my-project "My Project" [feature|card|next]`.
+// Then drop a screenshot in src/assets/work/, point `cover` at it, fill in the text, and run `bun run verify`.
 import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 
 const [slug, title, layout = 'card'] = process.argv.slice(2);
 if (!slug || !title || !['feature', 'card', 'next'].includes(layout)) {
-  console.error('Usage: npm run new:work -- <slug> "<Title>" [feature|card|next]');
+  console.error('Usage: bun run new:work <slug> "<Title>" [feature|card|next]');
   process.exit(1);
 }
 const file = `src/content/work/${slug}.md`;

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { before, describe, test } from 'node:test';
 
-// Checks the built output, so run `npm run build` first (`npm run verify` does).
+// Checks the built output, so run `bun run build` first (`bun run verify` does).
 const dist = new URL('../dist/', import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, dist), 'utf8');
 const meta = (html: string, attr: 'name' | 'property', key: string) =>
@@ -11,7 +11,7 @@ const meta = (html: string, attr: 'name' | 'property', key: string) =>
 describe('SEO: home page', () => {
   let html = '';
   before(() => {
-    assert.ok(existsSync(new URL('index.html', dist)), 'dist/ is missing: run `npm run build` first');
+    assert.ok(existsSync(new URL('index.html', dist)), 'dist/ is missing: run `bun run build` first');
     html = read('index.html');
   });
 

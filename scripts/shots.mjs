@@ -1,4 +1,4 @@
-// Screenshots of the built site: `npm run build && npm run shots [outDir]`.
+// Screenshots of the built site: `bun run build && bun run shots [outDir]`.
 // Starts `astro preview` unless SHOTS_URL points at a running server. Captures with reduced motion emulated,
 // so scroll-linked reveals are visible in full-page images (the same reason `?static` exists).
 // Browser: CHROME_PATH, or the first system Chrome/Chromium found.

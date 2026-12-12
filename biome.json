@@ -10,7 +10,7 @@
       "!planning",
       "!docs",
       "!**/*.astro",
-      "!package-lock.json"
+      "!bun.lock"
     ]
   },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 110 },

@@ -17,13 +17,17 @@ const work = defineCollection({
         order: z.number(),
         cover: image().optional(),
         alt: z.string().optional(),
+        /** Optional square logo, shown beside the kicker. */
+        logo: image().optional(),
+        logoAlt: z.string().optional(),
         objectPosition: z.string().default('50% 50%'),
         status: z.string().optional(),
         links: z.array(link).default([]),
       })
       .refine((d) => d.layout === 'next' || (d.cover && d.alt), {
         message: 'feature and card entries need a cover image and alt text',
-      }),
+      })
+      .refine((d) => !d.logo || d.logoAlt, { message: 'an entry with a logo needs logoAlt' }),
 });
 
 /** Gloo, co-founder credits and contract clients. */
@@ -40,13 +44,19 @@ const experience = defineCollection({
 /** The compact "Also built" list. */
 const index = defineCollection({
   loader: file('./src/content/index.yaml'),
-  schema: z.object({
-    name: z.string(),
-    order: z.number(),
-    summary: z.string(),
-    type: z.string(),
-    href: z.url().optional(),
-  }),
+  schema: ({ image }) =>
+    z
+      .object({
+        name: z.string(),
+        order: z.number(),
+        summary: z.string(),
+        type: z.string(),
+        href: z.url().optional(),
+        /** Optional screenshot, shown under the summary. Paths are relative to index.yaml. */
+        image: image().optional(),
+        alt: z.string().optional(),
+      })
+      .refine((d) => !d.image || d.alt, { message: 'an entry with an image needs alt text' }),
 });
 
 export const collections = { work, experience, index };

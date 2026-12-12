@@ -26,7 +26,10 @@ const next = entries.find((e) => e.data.layout === 'next');
           />
         </figure>
         <div class="text">
-          <span class="label">{f.data.kicker}</span>
+          <div class="kicker">
+            {f.data.logo && <Image class="logo" src={f.data.logo} alt={f.data.logoAlt ?? ''} width={96} height={96} />}
+            <span class="label">{f.data.kicker}</span>
+          </div>
           <h3 class="lead">{f.data.title}</h3>
           <p>{f.data.summary}</p>
           <div class="actions">
@@ -56,7 +59,10 @@ const next = entries.find((e) => e.data.layout === 'next');
               style={`object-position:${c.data.objectPosition}`}
             />
           </figure>
-          <span class="label">{c.data.kicker}</span>
+          <div class="kicker">
+            {c.data.logo && <Image class="logo" src={c.data.logo} alt={c.data.logoAlt ?? ''} width={96} height={96} />}
+            <span class="label">{c.data.kicker}</span>
+          </div>
           <h3>{c.data.title}</h3>
           <p>{c.data.summary}</p>
           <div class="actions">
@@ -93,6 +99,8 @@ const next = entries.find((e) => e.data.layout === 'next');
   .feature.flip { grid-template-columns: 1fr 1.45fr; }
   .feature.flip .frame { order: 2; }
   .feature .frame :global(img) { aspect-ratio: 681 / 404; }
+  .kicker { display: flex; align-items: center; gap: var(--s-3); }
+  .logo { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--line); }
   .text { display: grid; gap: var(--s-3); justify-items: start; }
   .text .lead {
     margin-block: 0;
@@ -103,7 +111,7 @@ const next = entries.find((e) => e.data.layout === 'next');
 
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--s-7) var(--s-6); margin-top: var(--s-8); }
   .card { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 0; align-content: start; }
-  .card .label { margin-top: var(--s-5); }
+  .card .kicker { margin-top: var(--s-5); }
   .card h3 { margin-top: var(--s-1); }
   .card p { margin-top: var(--s-2); }
   .card .actions { margin-top: var(--s-4); }

@@ -3,6 +3,8 @@
  * Bryan Eaton monogram, "Press fit" (35): a B whose split stem reads as 13, and the same bowl mirrored as an E.
  * Colour comes from --logo-ink and --logo-accent so one markup works on any background.
  * `animate` plays the press-fit entrance once per session (the `seen` class is set in the layout head).
+ * `.d1` / `.d2` sit inside the entrance groups so the hero can move the halves without fighting that animation.
+ * `.f1` (the 3 of the B), `.f2` (the E) and `.f3` (the stem) are what the hero's click flip turns.
  */
 interface Props {
   animate?: boolean;
@@ -16,11 +18,13 @@ const bowl =
 <svg class:list={['logo', { animate }]} viewBox="18 15 109 71" role="img" aria-label={label}>
   <title>{label}</title>
   <g class="p1">
-    <path class="i" d="M20 17h10v67H20z" />
-    <path class="i" d={bowl} />
+    <g class="d1">
+      <g class="f3"><path class="i" d="M20 17h10v67H20z" /></g>
+      <g class="f1"><path class="i" d={bowl} /></g>
+    </g>
   </g>
   <g class="p2">
-    <g transform="translate(159 0) scale(-1 1)"><path class="a" d={bowl} /></g>
+    <g class="d2"><g class="f2"><g transform="translate(159 0) scale(-1 1)"><path class="a" d={bowl} /></g></g></g>
   </g>
 </svg>
 
@@ -28,6 +32,7 @@ const bowl =
   .logo { display: block; height: 100%; width: auto; overflow: visible; }
   .i { fill: var(--logo-ink); }
   .a { fill: var(--logo-accent); }
+  .f1, .f2, .f3 { transform-box: fill-box; transform-origin: center; }
 
   .animate .p1 { animation: from-left 0.7s var(--ease-out) both; }
   .animate .p2 { animation: from-right 0.7s var(--ease-out) 0.08s both; }

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 const items = (await getCollection('index')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -11,7 +12,19 @@ const items = (await getCollection('index')).sort((a, b) => a.data.order - b.dat
       items.map((i) => (
         <li>
           <b>{i.data.href ? <a href={i.data.href} target="_blank" rel="noopener">{i.data.name}</a> : i.data.name}</b>
-          <span>{i.data.summary}</span>
+          <div class="body">
+            <span>{i.data.summary}</span>
+            {i.data.image && (
+              <Image
+                class="shot"
+                src={i.data.image}
+                alt={i.data.alt ?? ''}
+                widths={[280, 560, 840]}
+                sizes="(min-width: 760px) 420px, 100vw"
+                loading="lazy"
+              />
+            )}
+          </div>
           <em>{i.data.type}</em>
         </li>
       ))
@@ -45,10 +58,22 @@ const items = (await getCollection('index')).sort((a, b) => a.data.order - b.dat
   b { letter-spacing: -0.02em; }
   b a { color: var(--fg); text-decoration-color: var(--line); }
   span { color: var(--muted); }
+  /* Screenshots sit under the summary at one height, so portrait menu panels and wide windows line up. */
+  .shot {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 280px;
+    margin-top: var(--s-4);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
   em { text-align: right; font: 11px/1 var(--mono); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
   @media (hover: hover) and (pointer: fine) { li:hover::before { background: var(--panel); } }
   @media (max-width: 760px) {
     li { grid-template-columns: 1fr auto; gap: var(--s-1) var(--s-4); }
-    span { grid-column: 1 / -1; order: 3; }
+    .body { grid-column: 1 / -1; order: 3; }
+    .shot { max-height: 240px; }
   }
 </style>

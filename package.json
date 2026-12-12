@@ -7,18 +7,19 @@
   "engines": {
     "node": ">=22.23.4"
   },
+  "packageManager": "bun@1.4.4",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro sync && tsc --noEmit --runExternalCode",
+    "check": "astro sync && tsrs --noEmit --runExternalCode --fast",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "test": "node --test \"tests/**/*.test.ts\"",
-    "verify": "npm run check && npm run lint && npm run build && npm test",
-    "shots": "node scripts/shots.mjs",
-    "og": "node scripts/og.mjs",
-    "new:work": "node scripts/new-work.mjs"
+    "test": "bun test tests/",
+    "verify": "bun run check && bun run lint && bun run build && bun run test",
+    "shots": "bun scripts/shots.mjs",
+    "og": "bun scripts/og.mjs",
+    "new:work": "bun scripts/new-work.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -29,6 +30,6 @@
     "@astrojs/ts-content-mapper": "^0.2.1",
     "@biomejs/biome": "^2.6.10",
     "playwright-core": "^1.66.0",
-    "typescript": "^7.1.1-rc"
+    "tsrs": "^7.1.0-rc.3"
   }
 }
