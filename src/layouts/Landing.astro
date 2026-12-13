@@ -1,0 +1,21 @@
+---
+import type { LandingPage } from '../content/landings';
+import { site } from '../content/site';
+import Base from './Base.astro';
+
+interface Props { page: LandingPage }
+const { page } = Astro.props;
+---
+
+<Base landing={page}>
+  <div class="wrap landing">
+    <slot />
+    <a class="back press" href="/#work"><span aria-hidden="true">←</span> {site.allWork}</a>
+  </div>
+</Base>
+
+<style>
+  .landing { margin-top: var(--s-7); }
+  .back { display: inline-flex; gap: var(--s-2); margin-top: var(--s-7); padding-block: var(--s-3); text-decoration: none; font-weight: 600; }
+  @media (max-width: 760px) { .landing { margin-top: var(--s-5); } }
+</style>

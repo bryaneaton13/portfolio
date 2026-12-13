@@ -9,9 +9,9 @@
   order: 2
   items:
     - { name: Thryve, href: "https://www.thryve.io/" }
-    - { name: Stitched Story, href: "https://www.learn.stitchedstory.com/" }
+    - { name: Stitched Story }
     - { name: HR Vids, href: "https://www.hrvids.com/" }
-    - { name: Talking Stick, href: "http://www.talkingstick.tv" }
+    - { name: Talking Stick }
 - id: contract
   label: Contract work
   order: 3

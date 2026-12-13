@@ -1,20 +1,23 @@
 - id: versebar
   name: VerseBar
+  href: /bible#versebar
   order: 1
   type: Native
   summary: Today's Bible verse in the Mac menu bar. Free, no account.
   image: ../assets/index/versebar.webp
-  alt: The VerseBar menu panel showing the verse of the day, Philippians 2:13 in the NIV, as an illustrated verse image with Copy and Read in Context buttons.
+  alt: VerseBar shows Philippians 2:13 in the NIV, with an illustrated verse above the text and a link to the chapter.
 - id: bible-api
   name: Bible API
+  href: /bible#bible-api
   order: 2
   type: Web
-  summary: A small cached API that feeds my verse apps, so they do not each call YouVersion.
+  summary: Bible Reader and VerseBar share a cached copy of the daily verse so each app can show it without making a separate request to YouVersion.
 - id: versescapes
   name: VerseScapes
   order: 3
   type: Video
-  summary: Bible verses over animated scenery with soft piano. A YouTube channel first.
+  summary: Read Bible verses against quiet scenes, from a rainy reading room to a river at dawn.
+  href: "https://versescapes.vercel.app/"
 - id: trellis
   name: Trellis
   order: 4

@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import room from '../assets/work/versescapes.webp';
+import ExternalLink from '../components/ExternalLink.astro';
+import LandingHero from '../components/LandingHero.astro';
+import { bible } from '../content/bible';
+import { landings } from '../content/landings';
+import Landing from '../layouts/Landing.astro';
+
+const [reader, bar, scapes, api] = await Promise.all([
+  getEntry('work', 'bible-reader'),
+  getEntry('index', 'versebar'),
+  getEntry('index', 'versescapes'),
+  getEntry('index', 'bible-api'),
+]);
+const repo = reader?.data.links.find((link) => new URL(link.href).hostname === 'github.com');
+if (
+  !reader?.data.cover || !reader.data.alt || !repo ||
+  !bar?.data.image || !bar.data.alt ||
+  !scapes?.data.href?.startsWith('https://') || !api
+) {
+  throw new Error('Missing project, cover or destination for /bible. Check work/bible-reader.md and index.yaml.');
+}
+---
+
+<Landing page={landings.bible}>
+  <LandingHero title={landings.bible.name} image={reader.data.cover} alt={reader.data.alt}>
+    <h2>{reader.data.title}</h2>
+    <p>{bible.reader}</p>
+    <span class="label">{bible.platform}</span>
+    <Fragment slot="actions">
+      <ExternalLink href={`${repo.href}/releases/latest`} label={bible.download} />
+      <ExternalLink href={repo.href} label={repo.label} />
+    </Fragment>
+  </LandingHero>
+  <div class="projects">
+    <article id={bar.id}>
+      <figure class="frame">
+        <Image class="panel" src={bar.data.image} alt={bar.data.alt} widths={[240, 480, 710]} sizes="(max-width: 760px) 60vw, 240px" loading="lazy" />
+      </figure>
+      <h2>{bar.data.name}</h2>
+      <p>{bible.versebar}</p>
+    </article>
+    <article id={scapes.id}>
+      <figure class="frame">
+        <Image src={room} alt={bible.scapesAlt} widths={[400, 640, 800, 1120]} sizes="(max-width: 760px) 90vw, (max-width: 1160px) 44vw, 510px" loading="lazy" />
+      </figure>
+      <h2>{scapes.data.name}</h2>
+      <p>{scapes.data.summary}</p>
+      <ExternalLink href={scapes.data.href} label={bible.scapesAction} />
+    </article>
+  </div>
+  <section id={api.id}>
+    <h2>{api.data.name}</h2>
+    <p>{api.data.summary}</p>
+  </section>
+</Landing>
+
+<style>
+  h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.035em; }
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7) var(--s-6); margin-block: var(--s-8); }
+  .frame { margin-bottom: var(--s-5); }
+  .frame .panel { object-fit: contain; background: var(--panel); }
+  article p { margin-block: var(--s-3); }
+  section { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-5); border-block: 1px solid var(--line); padding-block: var(--s-5); }
+  section h2 { flex: none; font-size: 22px; }
+  @media (max-width: 760px) {
+    .projects { grid-template-columns: 1fr; margin-block: var(--s-7); }
+    .frame .panel { aspect-ratio: 4 / 3; }
+    section { display: grid; gap: var(--s-3); }
+  }
+</style>

@@ -14,7 +14,7 @@ A static Astro 7 site. One project, no monorepo, no CMS, no database, no backend
 | `bun run verify`                  | check + lint + build + test. Run before saying you are done           |
 | `bun run shots`                   | Build first, then screenshots into `docs/screenshots/refresh/`        |
 | `bun run new:work slug "Title"`   | Scaffold a project page (see below)                                   |
-| `bun run og`                      | Build first, then regenerate `public/og.png` from `site.ts`           |
+| `bun run og`                      | Build first, then regenerate the home and landing share images        |
 
 Bun 1.4.4 is the package manager and script runner (`packageManager` in `package.json`; the lockfile is `bun.lock`). Astro itself still runs on Node 22.23.4 or newer (CI uses 24, see `.nvmrc`): `astro dev` and `astro build` go through the CLI's `node` shebang. Tests are `node:test` files run by `bun test`. Scripts in `scripts/` run under Bun. Type checking is `tsrs` (oxc-project's Rust port of the TypeScript 7 checker, run with `--fast`, about 0.2 s) plus `@astrojs/ts-content-mapper`, which teaches it to read `.astro` files through `--runExternalCode`. `tsrs` is on the 7.1 release candidate until TypeScript 7.1 ships; there is no `typescript` package. To fall back, `bun add -d typescript@rc` and swap `tsrs` for `tsc` in the `check` script. `astro check` and `@astrojs/check` are not used. CI is `.github/workflows/ci.yml`: `bun install --frozen-lockfile` and `bun run verify`. `astro dev` and `astro preview` run as managed background servers when an agent is detected: use `bunx astro preview status | logs | stop` rather than killing processes.
 
@@ -23,8 +23,16 @@ Bun 1.4.4 is the package manager and script runner (`packageManager` in `package
 - **Site copy** (name, headline, role line, intro, bio, meta description, contact profiles): `src/content/site.ts`. After changing the name, role or headline, run `bun run build && bun run og`.
 - **Add a project:** `bun run new:work my-project "My Project" feature`, add `src/assets/work/my-project.webp`, edit the new file in `src/content/work/`. Layouts: `feature` (large image, alternating sides, in `order`), `card` (grid under the features), `next` (dashed "coming up" strip, no image needed). The hero footer lists the titles automatically.
 - **Edit a project:** change its `src/content/work/<slug>.md`. A missing field or bad URL fails `bun run check`.
-- **Remove a project:** delete its `.md` and its image in `src/assets/work/`. Nothing else references it.
+- **Remove a project:** delete its `.md` and its image in `src/assets/work/`. Check for references first. The Bible page uses the Bible Reader entry.
 - **Experience and "Also built":** `experience.yaml` and `index.yaml`, one entry per item.
+
+## Landing pages
+
+- `src/content/landings.ts` lists the pages in display order. The footer and `llms.txt` use the full list. Set `showOnHome` to include a card in "Explore more".
+- To add a game, copy a file in `src/content/games/`, give it a unique order and a public HTTPS URL, then add its screenshot to `src/assets/work/`. The game runs on its own site.
+- Edit the BuildSpace links in `src/content/buildspace.ts`. The Bible page combines `src/content/bible.ts` with `work/bible-reader.md` and the `versebar`, `versescapes` and `bible-api` entries in `index.yaml`. The VerseBar screenshot and alt text also come from the index. An index link can point to an HTTPS URL or a local page and fragment.
+- For another topic, add a landing entry and a cover in `ExploreMore.astro`. Create a route in `src/pages/` using `Landing.astro`. The share card uses the first image in `main`. Update the image description if that image changes.
+- After changing the name, preview text or lead image, run `bun run build && bun run og && bun run verify`. Review the new share image and run `bun run shots` to check each layout.
 
 ## Where things live
 
@@ -52,4 +60,4 @@ Bun 1.4.4 is the package manager and script runner (`packageManager` in `package
 
 ## SEO
 
-`tests/seo.test.ts` checks the built `dist/`: title and description length, one canonical, Open Graph and Twitter tags, one `h1` and no skipped heading levels, alt text, JSON-LD, `robots.txt`, the sitemap, and a `noindex` 404. Per-page metadata goes through `src/layouts/Base.astro` props (`title`, `description`, `noindex`). The share image is `public/og.png` (1200x630).
+`tests/seo.test.ts` checks the built `dist/`: title and description length, one canonical, Open Graph and Twitter tags, one `h1` and no skipped heading levels, alt text, JSON-LD, `robots.txt`, the sitemap, and a `noindex` 404. Per-page metadata goes through `src/layouts/Base.astro` props (`title`, `description`, `noindex`). The homepage uses `public/og.png`. Other pages use `public/og/<slug>.jpg`. All share images are 1200 × 630.

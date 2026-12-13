@@ -11,7 +11,13 @@ const items = (await getCollection('index')).sort((a, b) => a.data.order - b.dat
     {
       items.map((i) => (
         <li>
-          <b>{i.data.href ? <a href={i.data.href} target="_blank" rel="noopener">{i.data.name}</a> : i.data.name}</b>
+          <b>
+            {i.data.href ? (
+              <a href={i.data.href} {...(i.data.href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener' })}>
+                {i.data.name}
+              </a>
+            ) : i.data.name}
+          </b>
           <div class="body">
             <span>{i.data.summary}</span>
             {i.data.image && (

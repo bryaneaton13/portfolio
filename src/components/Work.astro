@@ -8,7 +8,7 @@ const cards = entries.filter((e) => e.data.layout === 'card');
 const next = entries.find((e) => e.data.layout === 'next');
 ---
 
-<section class="wrap section" id="work" aria-labelledby="work-title" data-section="work">
+<section class="wrap section" id="work" tabindex="-1" aria-labelledby="work-title" data-section="work">
   <h2 id="work-title" class="sr-only">Selected work</h2>
 
   {
@@ -19,8 +19,8 @@ const next = entries.find((e) => e.data.layout === 'next');
             class={i === 0 ? 'parallax' : undefined}
             src={f.data.cover!}
             alt={f.data.alt ?? ''}
-            widths={[640, 960, 1280]}
-            sizes="(min-width: 760px) 60vw, 100vw"
+            widths={[400, 640, 800, 960, 1280]}
+            sizes="(max-width: 760px) 90vw, (max-width: 1160px) 50vw, 580px"
             loading={i === 0 ? 'eager' : 'lazy'}
             style={`object-position:${f.data.objectPosition}`}
           />
@@ -91,9 +91,6 @@ const next = entries.find((e) => e.data.layout === 'next');
 </section>
 
 <style>
-  .frame { position: relative; overflow: hidden; border-radius: var(--radius); background: #0a0c0d; border: 1px solid var(--line); }
-  .frame :global(img) { aspect-ratio: 16 / 10; object-fit: cover; }
-
   .feature { display: grid; grid-template-columns: 1.45fr 1fr; gap: var(--s-7); align-items: center; }
   .feature + .feature { margin-top: var(--s-8); }
   .feature.flip { grid-template-columns: 1fr 1.45fr; }

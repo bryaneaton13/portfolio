@@ -62,6 +62,18 @@ a {
   margin-top: var(--section);
 }
 
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #0a0c0d;
+  border: 1px solid var(--line);
+}
+.frame img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
 /* Text for screen readers and crawlers only. */
 .sr-only {
   position: absolute;

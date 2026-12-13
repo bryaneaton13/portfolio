@@ -1,0 +1,14 @@
+---
+interface Props { href: string; label: string }
+const { href, label } = Astro.props;
+---
+
+<a class="press" href={href} target="_blank" rel="noopener">{label} <span aria-hidden="true">↗</span></a>
+<style>
+  a { display: inline-flex; align-items: center; gap: var(--s-2); padding-block: var(--s-2); text-decoration: none; font-weight: 600; }
+  span { transition: transform var(--enter) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover { text-decoration: underline; }
+    a:hover span { transform: translate(2px, -2px); }
+  }
+</style>

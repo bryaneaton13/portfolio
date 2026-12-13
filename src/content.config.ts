@@ -51,7 +51,9 @@ const index = defineCollection({
         order: z.number(),
         summary: z.string(),
         type: z.string(),
-        href: z.url().optional(),
+        href: z
+          .union([z.url({ protocol: /^https$/ }), z.string().regex(/^\/[a-z0-9-]+(#[a-z0-9-]+)?$/)])
+          .optional(),
         /** Optional screenshot, shown under the summary. Paths are relative to index.yaml. */
         image: image().optional(),
         alt: z.string().optional(),
@@ -59,4 +61,19 @@ const index = defineCollection({
       .refine((d) => !d.image || d.alt, { message: 'an entry with an image needs alt text' }),
 });
 
-export const collections = { work, experience, index };
+const games = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/games' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().min(1),
+      order: z.number(),
+      controls: z.string().min(1),
+      summary: z.string().min(1),
+      action: z.string().min(1),
+      href: z.url({ protocol: /^https$/ }),
+      cover: image(),
+      alt: z.string().min(1),
+    }),
+});
+
+export const collections = { work, experience, index, games };

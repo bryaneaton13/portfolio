@@ -18,6 +18,9 @@ export const site = {
   /** Meta description, 70 to 160 characters (checked by tests/seo.test.ts). */
   description:
     'Full-stack software engineer and technical founder. Engineer at Gloo, co-founder of Thryve, and the builder of HouseReels and Bible Reader.',
+  explore: 'Explore more',
+  allWork: 'All work',
+  gamesIntro: 'Play in your browser. Pick a game to get started.',
   /** Contact cards, in order. Email stays "coming soon" until there is an address. */
   profiles: [
     { label: 'LinkedIn', value: 'bryan-eaton', href: 'https://www.linkedin.com/in/bryan-eaton/' },

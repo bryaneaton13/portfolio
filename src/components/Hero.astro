@@ -16,7 +16,7 @@ const at = site.intro.indexOf(employer);
 const [before, after] = at < 0 ? [site.intro, ''] : [site.intro.slice(0, at), site.intro.slice(at + employer.length)];
 ---
 
-<section class="wrap" id="top" aria-labelledby="hero-title">
+<section class="wrap" aria-labelledby="hero-title">
   <div class="ident" data-hero-fx>
     <!-- Pointer light, only on fine pointers with motion allowed (see the script). Decorative, so hidden by default. -->
     <div class="fx" aria-hidden="true">
@@ -29,7 +29,7 @@ const [before, after] = at < 0 ? [site.intro, ''] : [site.intro.slice(0, at), si
     </div>
 
     <div class="center">
-      <button type="button" class="mark press" aria-label="Flip a letter of the logo"><Logo animate /></button>
+      <button type="button" class="mark press" aria-label={`Flip a letter in the ${site.name} logo`}><Logo animate /></button>
       <h1 id="hero-title"><span class="sr-only">{site.name}: </span>{site.headline}</h1>
       <p class="role">{site.role}</p>
       <p>{before}{at >= 0 && <a href={employerHref} target="_blank" rel="noopener">{employer}</a>}{after}</p>

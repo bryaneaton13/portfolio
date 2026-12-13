@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
+import { pages } from '../content/landings';
 import { site } from '../content/site';
 
 /** Plain-text summary for agents and crawlers, built from the same content collections as the page. */
@@ -24,6 +25,9 @@ export const GET: APIRoute = async () => {
         (w) => `- ${w.data.title}: ${w.data.summary}${w.data.links[0] ? ` (${w.data.links[0].href})` : ''}`,
       ),
     '',
+    `## ${site.explore}`,
+    ...pages.map((p) => `- [${p.name}](${site.url}${p.path}): ${p.description}`),
+    '',
     '## Experience',
     ...experience
       .sort(byOrder)
@@ -36,7 +40,8 @@ export const GET: APIRoute = async () => {
     ...index
       .sort(byOrder)
       .map(
-        (i) => `- ${i.data.name} (${i.data.type}): ${i.data.summary}${i.data.href ? ` ${i.data.href}` : ''}`,
+        (i) =>
+          `- ${i.data.name} (${i.data.type}): ${i.data.summary}${i.data.href ? ` ${new URL(i.data.href, site.url)}` : ''}`,
       ),
     '',
     '## Contact',
