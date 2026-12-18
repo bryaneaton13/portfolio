@@ -9,11 +9,6 @@ const shown = (await getCollection('work'))
   .sort((a, b) => a.data.order - b.data.order)
   .map((w) => w.data.title)
   .join(' · ');
-
-// Link the employer's name where the intro mentions it.
-const { name: employer, href: employerHref } = site.employer;
-const at = site.intro.indexOf(employer);
-const [before, after] = at < 0 ? [site.intro, ''] : [site.intro.slice(0, at), site.intro.slice(at + employer.length)];
 ---
 
 <section class="wrap" aria-labelledby="hero-title">
@@ -31,7 +26,6 @@ const [before, after] = at < 0 ? [site.intro, ''] : [site.intro.slice(0, at), si
     <div class="center">
       <button type="button" class="mark press" aria-label={`Flip a letter in the ${site.name} logo`}><Logo animate /></button>
       <p class="role">{site.role}</p>
-      <p>{before}{at >= 0 && <a href={employerHref} target="_blank" rel="noopener">{employer}</a>}{after}</p>
     </div>
 
     <div class="bar">
@@ -49,7 +43,7 @@ const [before, after] = at < 0 ? [site.intro, ''] : [site.intro.slice(0, at), si
     isolation: isolate;
     display: grid;
     grid-template-rows: auto 1fr auto;
-    min-height: clamp(440px, calc(100svh - 240px), 560px);
+    min-height: clamp(380px, 50vw, 460px);
     padding: var(--pad);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
@@ -69,8 +63,7 @@ const [before, after] = at < 0 ? [site.intro, ''] : [site.intro.slice(0, at), si
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  p { font-size: clamp(16px, 2vw, 19px); max-width: 58ch; text-wrap: balance; }
-  .role { margin: 0 auto; max-width: 64ch; font-weight: 500; color: var(--fg); text-wrap: balance; }
+  .role { max-width: 64ch; font-size: clamp(16px, 2vw, 19px); font-weight: 500; color: var(--fg); text-wrap: balance; }
   .cta { flex-shrink: 0; }
   @media (max-width: 900px) { .hide-sm { display: none; } }
 

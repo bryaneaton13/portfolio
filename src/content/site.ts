@@ -8,10 +8,7 @@ export const site = {
   url: 'https://bryaneaton.com',
   repo: 'https://github.com/bryaneaton13/portfolio',
   role: 'Full-stack software engineer · Technical founder · Husband · Father',
-  /** Linked wherever it is named: the intro below and the structured data. */
   employer: { name: 'Gloo', href: 'https://gloo.com/' },
-  /** Under the role line. The first mention of `employer.name` becomes a link. */
-  intro: 'I am an engineer at Gloo and a co-founder of Thryve. I also build HouseReels and Bible Reader.',
   /** The experience section. */
   bio: 'I have co-founded several technology startups and helped other businesses with their technology. My work has covered development, architecture, infrastructure, maintenance, customer support and sales.',
   /** Meta description, 70 to 160 characters. */

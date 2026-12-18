@@ -19,7 +19,7 @@ Bun 1.4.4 is the package manager and script runner (`packageManager` in `package
 
 ## Change content
 
-- **Site copy** (name, role line, intro, bio, meta description, contact profiles): `src/content/site.ts`. After changing the name or role, run `bun run build && bun run og`.
+- **Site copy** (name, role line, bio, meta description, contact profiles): `src/content/site.ts`. After changing the name or role, run `bun run build && bun run og`.
 - **Add a project:** `bun run new:work my-project "My Project" feature`, add `src/assets/work/my-project.webp`, edit the new file in `src/content/work/`. Layouts: `feature` (large image, alternating sides, in `order`), `card` (grid under the features), `next` (dashed "coming up" strip, no image needed). The hero footer lists the titles automatically.
 - **Hover clip:** add `preview: /media/<slug>.mp4` to a feature project or a game. Keep it short, muted, under about 2 MB, with the same shape as the cover.
 - **Edit a project:** change its `src/content/work/<slug>.md`. A missing field or bad URL fails `bun run check`.
