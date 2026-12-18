@@ -1,0 +1,15 @@
+# Private preview at https://portfolio.internal.bryaneaton.dev
+# Start:   docker compose -f deploy/internal/compose.yaml up -d
+# Update:  bun run build   (the container serves the new dist/ straight away)
+# Stop:    docker compose -f deploy/internal/compose.yaml down
+name: portfolio-internal
+services:
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4110:8080"
+    volumes:
+      # The repo rather than dist/, because a build replaces the dist/ directory itself.
+      - ../..:/repo:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro

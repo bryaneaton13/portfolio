@@ -1,0 +1,46 @@
+/* Design tokens. Change values here, not in components. */
+:root {
+  color-scheme: dark;
+
+  /* colour */
+  --bg: #101315;
+  --panel: #191e21;
+  --panel-2: #20262a;
+  --line: rgb(244 241 233 / 0.12);
+  --fg: #f4f1e9;
+  --text: #d9d6cd;
+  --muted: #a8a69e;
+  --gold: #eaca87;
+  --focus: #ed7049;
+  --logo-ink: #f4f1e9;
+  --logo-accent: #e2664b;
+
+  /* spacing scale (4px base) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  /* layout */
+  --max: 1160px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --section: clamp(64px, 9vw, 112px);
+  --pad: clamp(24px, 4vw, 48px);
+  --radius: 14px;
+  --radius-lg: 18px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* entering, hover, feedback */
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1); /* things that travel on screen */
+  --press: 160ms;
+  --enter: 300ms;
+
+  /* type */
+  --sans: var(--font-sans, system-ui), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

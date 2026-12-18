@@ -1,0 +1,27 @@
+---
+import { pages } from '../content/landings';
+import { site } from '../content/site';
+const year = new Date().getFullYear();
+const links = pages.filter((page) => page.path !== Astro.url.pathname);
+---
+
+<footer class="wrap">
+  <div class="bar">
+    <span>© {year} {site.name} · <a href={site.repo} target="_blank" rel="noopener">Source</a></span>
+    <nav aria-label={site.explore}>
+      {links.map((page) => <a href={page.path}>{page.name}</a>)}
+    </nav>
+    <a class="press" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<style>
+  footer { margin-top: var(--section); padding-bottom: var(--s-7); }
+  .bar, nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4); }
+  .bar { padding-top: var(--s-5); border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  a { color: var(--fg); text-decoration: none; padding-block: var(--s-2); }
+  span { padding-block: var(--s-2); }
+  span a { text-decoration: underline; }
+  @media (hover: hover) and (pointer: fine) { a:hover { color: var(--gold); } }
+  @media (max-width: 760px) { nav { width: 100%; order: -1; justify-content: flex-start; } }
+</style>

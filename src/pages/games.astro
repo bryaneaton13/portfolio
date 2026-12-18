@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Preview from '../components/Preview.astro';
+import { landings } from '../content/landings';
+import { site } from '../content/site';
+import Landing from '../layouts/Landing.astro';
+
+const games = (await getCollection('games')).sort((a, b) => a.data.order - b.data.order);
+const things = games.map(({ data }) => ({
+  '@type': data.kind === 'game' ? ['VideoGame', 'WebApplication'] : 'WebApplication',
+  name: data.title,
+  description: data.summary,
+  url: data.href,
+  operatingSystem: 'Any (web browser)',
+  applicationCategory: data.kind === 'game' ? 'GameApplication' : 'EntertainmentApplication',
+  author: { '@id': new URL('/#person', Astro.site).href },
+}));
+---
+
+<Landing page={landings.games} things={things}>
+  <h1>{landings.games.name}</h1>
+  <p class="intro">{site.gamesIntro}</p>
+  <div class="games">
+    {games.map(({ data: game }, index) => (
+      <article data-preview-card={game.preview ? '' : undefined}>
+        <figure class="frame">
+          {(() => {
+            const still = (
+              <Image
+                src={game.cover} alt={game.alt} widths={[400, 640, 800, 1040, 1280]}
+                sizes="(max-width: 760px) 90vw, (max-width: 1160px) 44vw, 510px"
+                loading={index < 2 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'}
+              />
+            );
+            return game.preview ? <Preview src={game.preview} name={game.title}>{still}</Preview> : still;
+          })()}
+        </figure>
+        <span id={`controls-${index}`} class="label">{game.controls}</span>
+        <h2>{game.title}</h2>
+        <p>{game.summary}</p>
+        <a href={game.href} target="_blank" rel="noopener" aria-describedby={`controls-${index}`}>
+          {game.action} <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+    ))}
+  </div>
+</Landing>
+
+<style>
+  .intro { margin-top: var(--s-4); font-size: 18px; }
+  .games { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7) var(--s-6); margin-top: var(--s-6); }
+  article { position: relative; display: flex; flex-direction: column; }
+  .frame { margin-bottom: var(--s-5); }
+  .frame img { aspect-ratio: 1.7; object-fit: contain; }
+  h2 { font-size: clamp(24px, 2.8vw, 32px); letter-spacing: -0.035em; }
+  a { margin-top: auto; padding-top: var(--s-4); font-weight: 600; text-decoration: none; }
+  a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+  a:focus-visible { outline: none; }
+  a:focus-visible::after { outline: 3px solid var(--focus); outline-offset: var(--s-2); }
+  @media (hover: hover) and (pointer: fine) { a:hover { text-decoration: underline; } }
+  @media (max-width: 760px) { .games { grid-template-columns: 1fr; } }
+</style>

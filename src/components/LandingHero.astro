@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  title: string;
+  image: ImageMetadata;
+  alt: string;
+}
+
+const { title, image, alt } = Astro.props;
+---
+
+<div class="intro">
+  <div class="copy">
+    <h1>{title}</h1>
+    <slot />
+    <div class="actions"><slot name="actions" /></div>
+  </div>
+  <Image src={image} alt={alt} widths={[400, 640, 800, 1120, 1440]} sizes="(max-width: 760px) 90vw, (max-width: 1160px) 46vw, 540px" loading="eager" fetchpriority="high" />
+</div>
+
+<style>
+  .intro { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: var(--s-7); }
+  .copy { display: grid; gap: var(--s-4); }
+  h1 { font-size: clamp(40px, 6vw, 68px); }
+  .actions { display: flex; gap: var(--s-3) var(--s-5); align-items: center; flex-wrap: wrap; margin-top: var(--s-2); }
+  img { border-radius: var(--radius-lg); }
+  @media (max-width: 760px) { .intro { grid-template-columns: 1fr; gap: var(--s-5); } }
+</style>

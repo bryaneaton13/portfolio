@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import buildspace from '../assets/work/buildspace.webp';
+import bible from '../assets/work/versescapes.webp';
+import games from '../assets/work/word-hop.webp';
+import { landings, pages } from '../content/landings';
+import { site } from '../content/site';
+
+const covers = { games, buildspace, bible };
+const published = new Set(pages.map((page) => page.path));
+const entries = (Object.keys(landings) as (keyof typeof landings)[])
+  .filter((key) => landings[key].showOnHome && published.has(landings[key].path))
+  .map((key) => ({ ...landings[key], cover: covers[key] }));
+---
+
+<section class="wrap explore" aria-labelledby="explore-title">
+  <h2 class="label" id="explore-title">{site.explore}</h2>
+  <div class="topics">
+    {entries.map((entry) => (
+      <a class="press reveal" href={entry.path}>
+        <figure class="frame">
+          <Image src={entry.cover} alt={entry.previewAlt} widths={[120, 240, 360, 640, 960]} sizes="(max-width: 760px) 25vw, (max-width: 1160px) 45vw, 500px" loading="lazy" />
+        </figure>
+        <h3>{entry.name}<span aria-hidden="true">→</span></h3>
+        <p>{entry.preview}</p>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .explore { margin-top: var(--s-8); }
+  .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--s-5); margin-top: var(--s-4); }
+  a { text-decoration: none; color: var(--fg); }
+  img { transition: transform 0.6s var(--ease-out); }
+  h3 { display: flex; justify-content: space-between; margin-block: var(--s-4) var(--s-2); }
+  span { color: var(--gold); transition: transform var(--enter) var(--ease-out); }
+  p { color: var(--muted); }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover img { transform: scale(1.035); }
+    a:hover span { transform: translateX(var(--s-1)); }
+    a:hover h3 { color: var(--gold); }
+  }
+  @media (max-width: 760px) {
+    .topics { grid-template-columns: 1fr; gap: var(--s-6); }
+    a { display: grid; grid-template-columns: 25% 1fr; gap: var(--s-1) var(--s-4); }
+    .frame { grid-row: span 2; align-self: start; }
+    .frame img { aspect-ratio: 1; }
+    h3 { margin: 0; font-size: 21px; }
+    p { font-size: 15px; }
+  }
+</style>
