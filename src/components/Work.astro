@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import HoverPreview from './HoverPreview.astro';
+import Preview from './Preview.astro';
 
 const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const features = entries.filter((e) => e.data.layout === 'feature');
@@ -29,7 +29,7 @@ const next = entries.find((e) => e.data.layout === 'next');
               />
             );
             return f.data.preview ? (
-              <HoverPreview src={f.data.preview} name={f.data.title} class={i === 0 ? 'parallax' : undefined}>{still}</HoverPreview>
+              <Preview src={f.data.preview} name={f.data.title} class={i === 0 ? 'parallax' : undefined}>{still}</Preview>
             ) : still;
           })()}
         </figure>

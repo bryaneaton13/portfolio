@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
 import { bible } from '../content/bible';
 import { buildspace } from '../content/buildspace';
-import { pages } from '../content/landings';
+import { landings, pages } from '../content/landings';
 import { site } from '../content/site';
 
 /** Plain-text summary for agents and crawlers, built from the same content collections as the page. */
@@ -40,9 +40,13 @@ export const GET: APIRoute = async () => {
       .filter((w) => w.id === 'bible-reader')
       .flatMap((w) => w.data.links.map((l) => `- [${bible.download}](${l.href}/releases/latest)`)),
     '',
-    '## BuildSpace',
-    ...buildspace.groups.flatMap((g) => g.links.map((l) => `- [${l.name}](${l.href}): ${l.summary}`)),
-    '',
+    ...(landings.buildspace.hidden
+      ? []
+      : [
+          '## BuildSpace',
+          ...buildspace.groups.flatMap((g) => g.links.map((l) => `- [${l.name}](${l.href}): ${l.summary}`)),
+          '',
+        ]),
     '## Experience',
     ...experience.sort(byOrder).map((e) => {
       const { label, text, items } = e.data;

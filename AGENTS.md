@@ -21,7 +21,7 @@ Bun 1.4.4 is the package manager and script runner (`packageManager` in `package
 
 - **Site copy** (name, role line, bio, meta description, contact profiles): `src/content/site.ts`. After changing the name or role, run `bun run build && bun run og`.
 - **Add a project:** `bun run new:work my-project "My Project" feature`, add `src/assets/work/my-project.webp`, edit the new file in `src/content/work/`. Layouts: `feature` (large image, alternating sides, in `order`), `card` (grid under the features), `next` (dashed "coming up" strip, no image needed). The hero footer lists the titles automatically.
-- **Hover clip:** add `preview: /media/<slug>.mp4` to a feature project or a game. Keep it short, muted, under about 2 MB, with the same shape as the cover.
+- **Preview clip:** add `preview: /media/<slug>.mp4` to a feature project or a game. It plays over the cover while in view (with a pause button); reduced motion and `?static` keep the still until someone presses Preview. Keep it short, muted, under about 2 MB, with the same shape as the cover.
 - **Edit a project:** change its `src/content/work/<slug>.md`. A missing field or bad URL fails `bun run check`.
 - **Remove a project:** delete its `.md` and its image in `src/assets/work/`. Check for references first. The Bible page uses the Bible Reader entry.
 - **Experience and "Also built":** `experience.yaml` and `index.yaml`, one entry per item.
@@ -30,7 +30,7 @@ Bun 1.4.4 is the package manager and script runner (`packageManager` in `package
 
 - `src/content/landings.ts` lists the pages in display order. The footer and `llms.txt` use the full list. Set `showOnHome` to include a card in "Explore more".
 - To add a game, copy a file in `src/content/games/`, give it a unique order and a public HTTPS URL, then add its screenshot to `src/assets/work/`. The game runs on its own site.
-- Edit the BuildSpace links in `src/content/buildspace.ts`. The Bible page combines `src/content/bible.ts` with `work/bible-reader.md` and the `versebar`, `versescapes` and `bible-api` entries in `index.yaml`. The VerseBar screenshot and alt text also come from the index. An index link can point to an HTTPS URL or a local page and fragment.
+- Edit the BuildSpace links in `src/content/buildspace.ts`. The BuildSpace landing is hidden for now (`landings.buildspace.hidden` and `src/pages/_buildspace.astro`); remove both to publish it again. The Bible page combines `src/content/bible.ts` with `work/bible-reader.md` and the `versebar`, `versescapes` and `bible-api` entries in `index.yaml`. The VerseBar screenshot and alt text also come from the index. An index link can point to an HTTPS URL or a local page and fragment.
 - For another topic, add a landing entry and a cover in `ExploreMore.astro`. Create a route in `src/pages/` using `Landing.astro`. The share card uses the first image in `main`. Update the image description if that image changes.
 - After changing the name, preview text or lead image, run `bun run build && bun run og && bun run verify`. Review the new share image and run `bun run shots` to check each layout.
 

@@ -7,6 +7,8 @@ interface Landing {
   imageAlt: string;
   previewAlt: string;
   showOnHome: boolean;
+  /** Keep the page and its links out of the site for now. */
+  hidden?: boolean;
 }
 
 export const landings = {
@@ -22,6 +24,7 @@ export const landings = {
     showOnHome: true,
   },
   buildspace: {
+    hidden: true,
     path: '/buildspace',
     name: 'BuildSpace',
     preview: 'Explore the software we build for businesses and the tools we make for developers.',
@@ -46,4 +49,4 @@ export const landings = {
 } as const satisfies Record<string, Landing>;
 
 export type LandingPage = (typeof landings)[keyof typeof landings];
-export const pages = Object.values(landings);
+export const pages = Object.values(landings).filter((page) => !('hidden' in page && page.hidden));

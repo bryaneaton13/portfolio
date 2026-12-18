@@ -3,7 +3,7 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const link = z.object({ label: z.string(), href: z.url() });
-/** Short muted clip in public/media/, played over the cover on hover. */
+/** Short muted clip in public/media/, played over the cover when the frame is in view. */
 const preview = z
   .string()
   .regex(/^\/media\/[a-z0-9-]+\.mp4$/)

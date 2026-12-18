@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import HoverPreview from '../components/HoverPreview.astro';
+import Preview from '../components/Preview.astro';
 import { landings } from '../content/landings';
 import { site } from '../content/site';
 import Landing from '../layouts/Landing.astro';
@@ -33,7 +33,7 @@ const things = games.map(({ data }) => ({
                 loading={index < 2 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'}
               />
             );
-            return game.preview ? <HoverPreview src={game.preview} name={game.title}>{still}</HoverPreview> : still;
+            return game.preview ? <Preview src={game.preview} name={game.title}>{still}</Preview> : still;
           })()}
         </figure>
         <span id={`controls-${index}`} class="label">{game.controls}</span>
