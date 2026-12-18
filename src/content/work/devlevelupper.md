@@ -4,7 +4,7 @@ title: DevLevelUpper
 kicker: YouTube channel · Developer tutorials
 summary: Short, practical videos on TypeScript, Next.js and AI coding tools. devlevelupper.com collects the videos, playlists and code in one place.
 layout: feature
-order: 3
+order: 5
 cover: ../../assets/work/devlevelupper.webp
 alt: The devlevelupper.com home page. Top videos, social links, playlists and code resources sit in dark cards over a field of gold up arrows.
 logo: ../../assets/work/devlevelupper-logo.webp

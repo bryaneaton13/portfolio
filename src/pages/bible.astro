@@ -22,9 +22,29 @@ if (
 ) {
   throw new Error('Missing project, cover or destination for /bible. Check work/bible-reader.md and index.yaml.');
 }
+const author = { '@id': new URL('/#person', Astro.site).href };
+const things = [
+  {
+    '@type': 'SoftwareApplication',
+    name: reader.data.title,
+    description: reader.data.summary,
+    operatingSystem: 'macOS',
+    applicationCategory: 'ReferenceApplication',
+    downloadUrl: `${repo.href}/releases/latest`,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+    author,
+  },
+  {
+    '@type': 'WebApplication',
+    name: scapes.data.name,
+    description: scapes.data.summary,
+    url: scapes.data.href,
+    author,
+  },
+];
 ---
 
-<Landing page={landings.bible}>
+<Landing page={landings.bible} things={things}>
   <LandingHero title={landings.bible.name} image={reader.data.cover} alt={reader.data.alt}>
     <h2>{reader.data.title}</h2>
     <p>{bible.reader}</p>

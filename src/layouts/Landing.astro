@@ -3,11 +3,11 @@ import type { LandingPage } from '../content/landings';
 import { site } from '../content/site';
 import Base from './Base.astro';
 
-interface Props { page: LandingPage }
-const { page } = Astro.props;
+interface Props { page: LandingPage; things?: Record<string, unknown>[] }
+const { page, things } = Astro.props;
 ---
 
-<Base landing={page}>
+<Base landing={page} things={things}>
   <div class="wrap landing">
     <slot />
     <a class="back press" href="/#work"><span aria-hidden="true">←</span> {site.allWork}</a>

@@ -19,11 +19,10 @@ try {
       const sans = root.getPropertyValue('--sans').replace(/"/g, "'");
       const mono = root.getPropertyValue('--mono').replace(/"/g, "'");
       document.body.style.margin = '0';
-      document.body.innerHTML = `<div style="width:1200px;height:630px;box-sizing:border-box;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(70% 90% at 50% -10%,#2b3135 0%,transparent 70%),#191e21;font-family:${sans};color:#f4f1e9">
-        <div style="font:600 18px ${mono};letter-spacing:.1em;text-transform:uppercase;color:#eaca87">${site.name}</div>
+      document.body.innerHTML = `<div style="width:1200px;height:630px;box-sizing:border-box;padding:72px 80px;display:flex;flex-direction:column;justify-content:center;gap:48px;background:radial-gradient(70% 90% at 50% -10%,#2b3135 0%,transparent 70%),#191e21;font-family:${sans};color:#f4f1e9">
         <div><div style="height:112px;margin-bottom:32px">${mark.replace('<svg ', '<svg style="height:100%;width:auto" ')}</div>
-        <div style="font-size:68px;line-height:1;letter-spacing:-.05em;font-weight:700;max-width:960px;text-wrap:balance">${site.headline}</div></div>
-        <div style="font:400 18px ${mono};letter-spacing:.1em;text-transform:uppercase;color:#a8a69e">${site.role}</div></div>`;
+        <div style="font-size:68px;line-height:1;letter-spacing:-.05em;font-weight:700;max-width:960px;text-wrap:balance">${site.name}</div></div>
+        <div style="font:400 18px ${mono};letter-spacing:.1em;text-transform:uppercase;color:#eaca87">${site.role}</div></div>`;
     },
     { mark, site },
   );

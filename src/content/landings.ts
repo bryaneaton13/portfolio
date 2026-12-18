@@ -13,10 +13,10 @@ export const landings = {
   games: {
     path: '/games',
     name: 'Games',
-    preview: 'Collect letters in Word Hop or play Christmas Arcade with a camera.',
+    preview: 'Collect letters in Word Hop, play Christmas Arcade with a camera or blend files in Mashdown.',
     title: 'Browser games for kids and families | Bryan Eaton',
     description:
-      'Play Word Hop: Storybook Trail with a keyboard or touch screen, or use your camera to play four motion games in Christmas Arcade.',
+      'Play Word Hop with a keyboard or touch screen, use your camera in Christmas Arcade, or blend markdown files together in Mashdown.',
     previewAlt: 'A jump between platforms in Acorn Woods.',
     imageAlt: 'Games by Bryan Eaton. A character jumps between platforms in Word Hop.',
     showOnHome: true,

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
+import HoverPreview from './HoverPreview.astro';
 
 const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const features = entries.filter((e) => e.data.layout === 'feature');
@@ -13,17 +14,24 @@ const next = entries.find((e) => e.data.layout === 'next');
 
   {
     features.map((f, i) => (
-      <article class:list={['feature', 'reveal', { flip: i % 2 === 1 }]}>
+      <article class:list={['feature', 'reveal', { flip: i % 2 === 1 }]} data-preview-card={f.data.preview ? '' : undefined}>
         <figure class="frame">
-          <Image
-            class={i === 0 ? 'parallax' : undefined}
-            src={f.data.cover!}
-            alt={f.data.alt ?? ''}
-            widths={[400, 640, 800, 960, 1280]}
-            sizes="(max-width: 760px) 90vw, (max-width: 1160px) 50vw, 580px"
-            loading={i === 0 ? 'eager' : 'lazy'}
-            style={`object-position:${f.data.objectPosition}`}
-          />
+          {(() => {
+            const still = (
+              <Image
+                class={i === 0 && !f.data.preview ? 'parallax' : undefined}
+                src={f.data.cover!}
+                alt={f.data.alt ?? ''}
+                widths={[400, 640, 800, 960, 1280]}
+                sizes="(max-width: 760px) 90vw, (max-width: 1160px) 50vw, 580px"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                style={`object-position:${f.data.objectPosition}`}
+              />
+            );
+            return f.data.preview ? (
+              <HoverPreview src={f.data.preview} name={f.data.title} class={i === 0 ? 'parallax' : undefined}>{still}</HoverPreview>
+            ) : still;
+          })()}
         </figure>
         <div class="text">
           <div class="kicker">

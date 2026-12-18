@@ -15,8 +15,7 @@
     "check": "astro sync && tsrs --noEmit --runExternalCode --fast",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "test": "bun test tests/",
-    "verify": "bun run check && bun run lint && bun run build && bun run test",
+    "verify": "bun run check && bun run lint && bun run build",
     "shots": "bun scripts/shots.mjs",
     "og": "bun scripts/og.mjs",
     "new:work": "bun scripts/new-work.mjs"

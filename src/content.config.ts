@@ -3,6 +3,11 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const link = z.object({ label: z.string(), href: z.url() });
+/** Short muted clip in public/media/, played over the cover on hover. */
+const preview = z
+  .string()
+  .regex(/^\/media\/[a-z0-9-]+\.mp4$/)
+  .optional();
 
 /** One file per case in src/content/work. `layout` decides where it sits on the home page. */
 const work = defineCollection({
@@ -22,6 +27,7 @@ const work = defineCollection({
         logoAlt: z.string().optional(),
         objectPosition: z.string().default('50% 50%'),
         status: z.string().optional(),
+        preview,
         links: z.array(link).default([]),
       })
       .refine((d) => d.layout === 'next' || (d.cover && d.alt), {
@@ -68,11 +74,14 @@ const games = defineCollection({
       title: z.string().min(1),
       order: z.number(),
       controls: z.string().min(1),
+      /** A toy is described to search engines as a web app, not a game. */
+      kind: z.enum(['game', 'toy']).default('game'),
       summary: z.string().min(1),
       action: z.string().min(1),
       href: z.url({ protocol: /^https$/ }),
       cover: image(),
       alt: z.string().min(1),
+      preview,
     }),
 });
 

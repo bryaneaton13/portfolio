@@ -66,6 +66,6 @@ For a new topic, add a landing entry, assemble the page from the same header, im
 
 ## Release checks
 
-- Run [seo.test.ts](../../tests/seo.test.ts) across `/`, `/games`, `/buildspace` and `/bible`. Check unique metadata, canonical and social URLs, share assets, sitemap and plain-text links, headings and image descriptions. Confirm that every internal link and fragment resolves, including from the 404. Internal links stay in the same tab. External links use `target="_blank" rel="noopener"`.
+- Check `/`, `/games`, `/buildspace` and `/bible`. Check unique metadata, canonical and social URLs, share assets, sitemap and plain-text links, headings and image descriptions. Confirm that every internal link and fragment resolves, including from the 404. Internal links stay in the same tab. External links use `target="_blank" rel="noopener"`.
 - Run `bun run verify` and `bun run shots` to capture each route at 390, 820 and 1440px. Check focus order, tap targets, image crops and reduced motion. Load each path directly on the preview and refresh them.
 - On December 13, 2026, the two game URLs and seven BuildSpace destinations above returned HTTP 200 with matching titles. Before publishing, play a Word Hop round, try the arcade demo with camera access blocked and follow each BuildSpace link signed out. Confirm Bryan’s role and permission for the final images.

@@ -25,12 +25,11 @@ const [before, after] = at < 0 ? [site.intro, ''] : [site.intro.slice(0, at), si
     </div>
 
     <div class="bar">
-      <span class="label">{site.name}</span>
+      <h1 id="hero-title" class="label">{site.name}</h1>
     </div>
 
     <div class="center">
       <button type="button" class="mark press" aria-label={`Flip a letter in the ${site.name} logo`}><Logo animate /></button>
-      <h1 id="hero-title"><span class="sr-only">{site.name}: </span>{site.headline}</h1>
       <p class="role">{site.role}</p>
       <p>{before}{at >= 0 && <a href={employerHref} target="_blank" rel="noopener">{employer}</a>}{after}</p>
     </div>
@@ -50,7 +49,7 @@ const [before, after] = at < 0 ? [site.intro, ''] : [site.intro.slice(0, at), si
     isolation: isolate;
     display: grid;
     grid-template-rows: auto 1fr auto;
-    min-height: clamp(520px, calc(100svh - 132px), 740px);
+    min-height: clamp(440px, calc(100svh - 240px), 560px);
     padding: var(--pad);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
@@ -70,10 +69,10 @@ const [before, after] = at < 0 ? [site.intro, ''] : [site.intro.slice(0, at), si
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  h1 { max-width: 14ch; }
   p { font-size: clamp(16px, 2vw, 19px); max-width: 58ch; text-wrap: balance; }
   .role { margin: 0 auto; max-width: 64ch; font-weight: 500; color: var(--fg); text-wrap: balance; }
-  @media (max-width: 560px) { .hide-sm { display: none; } }
+  .cta { flex-shrink: 0; }
+  @media (max-width: 900px) { .hide-sm { display: none; } }
 
   /* Pointer light. The script moves .spot, .dots and .glow with transforms only; everything else is static.
      .spot is a soft lamp with a gold dot grid inside it. .dots counter-moves by the grid remainder so the dots

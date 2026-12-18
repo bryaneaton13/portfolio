@@ -1,14 +1,17 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
+import { bible } from '../content/bible';
+import { buildspace } from '../content/buildspace';
 import { pages } from '../content/landings';
 import { site } from '../content/site';
 
 /** Plain-text summary for agents and crawlers, built from the same content collections as the page. */
 export const GET: APIRoute = async () => {
-  const [work, experience, index] = await Promise.all([
+  const [work, experience, index, games] = await Promise.all([
     getCollection('work'),
     getCollection('experience'),
     getCollection('index'),
+    getCollection('games'),
   ]);
   const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
   const lines = [
@@ -28,13 +31,27 @@ export const GET: APIRoute = async () => {
     `## ${site.explore}`,
     ...pages.map((p) => `- [${p.name}](${site.url}${p.path}): ${p.description}`),
     '',
+    '## Games and toys',
+    ...games.sort(byOrder).map((g) => `- [${g.data.title}](${g.data.href}): ${g.data.summary}`),
+    '',
+    '## Bible Reader for Mac',
+    `- ${bible.reader}`,
+    ...work
+      .filter((w) => w.id === 'bible-reader')
+      .flatMap((w) => w.data.links.map((l) => `- [${bible.download}](${l.href}/releases/latest)`)),
+    '',
+    '## BuildSpace',
+    ...buildspace.groups.flatMap((g) => g.links.map((l) => `- [${l.name}](${l.href}): ${l.summary}`)),
+    '',
     '## Experience',
-    ...experience
-      .sort(byOrder)
-      .map(
-        (e) =>
-          `- ${e.data.label}: ${[e.data.text, ...e.data.items.map((i) => i.name)].filter(Boolean).join(', ')}`,
-      ),
+    ...experience.sort(byOrder).map((e) => {
+      const { label, text, items } = e.data;
+      // A sentence gets its links after it; a plain list is just the names.
+      const detail = text
+        ? [text, ...items.flatMap((i) => i.href ?? [])].join(' ')
+        : items.map((i) => i.name).join(', ');
+      return `- ${label}: ${detail}`;
+    }),
     '',
     '## Also built',
     ...index

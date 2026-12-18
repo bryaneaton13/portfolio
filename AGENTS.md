@@ -9,19 +9,19 @@ A static Astro 7 site. One project, no monorepo, no CMS, no database, no backend
 | `bun run dev`                     | Dev server on :4321                                                   |
 | `bun run check`                   | `astro sync` (content schemas) then `tsrs` for types, .astro included |
 | `bun run lint` / `bun run format` | Biome check / fix (`.astro` files are not covered)                    |
-| `bun run test`                    | SEO checks on the built output (`bun test`); build first              |
 | `bun run build`                   | Static build to `dist/`                                               |
-| `bun run verify`                  | check + lint + build + test. Run before saying you are done           |
+| `bun run verify`                  | check + lint + build. Run before saying you are done                  |
 | `bun run shots`                   | Build first, then screenshots into `docs/screenshots/refresh/`        |
 | `bun run new:work slug "Title"`   | Scaffold a project page (see below)                                   |
 | `bun run og`                      | Build first, then regenerate the home and landing share images        |
 
-Bun 1.4.4 is the package manager and script runner (`packageManager` in `package.json`; the lockfile is `bun.lock`). Astro itself still runs on Node 22.23.4 or newer (CI uses 24, see `.nvmrc`): `astro dev` and `astro build` go through the CLI's `node` shebang. Tests are `node:test` files run by `bun test`. Scripts in `scripts/` run under Bun. Type checking is `tsrs` (oxc-project's Rust port of the TypeScript 7 checker, run with `--fast`, about 0.2 s) plus `@astrojs/ts-content-mapper`, which teaches it to read `.astro` files through `--runExternalCode`. `tsrs` is on the 7.1 release candidate until TypeScript 7.1 ships; there is no `typescript` package. To fall back, `bun add -d typescript@rc` and swap `tsrs` for `tsc` in the `check` script. `astro check` and `@astrojs/check` are not used. CI is `.github/workflows/ci.yml`: `bun install --frozen-lockfile` and `bun run verify`. `astro dev` and `astro preview` run as managed background servers when an agent is detected: use `bunx astro preview status | logs | stop` rather than killing processes.
+Bun 1.4.4 is the package manager and script runner (`packageManager` in `package.json`; the lockfile is `bun.lock`). Astro itself still runs on Node 22.23.4 or newer (CI uses 24, see `.nvmrc`): `astro dev` and `astro build` go through the CLI's `node` shebang. Scripts in `scripts/` run under Bun. Type checking is `tsrs` (oxc-project's Rust port of the TypeScript 7 checker, run with `--fast`, about 0.2 s) plus `@astrojs/ts-content-mapper`, which teaches it to read `.astro` files through `--runExternalCode`. `tsrs` is on the 7.1 release candidate until TypeScript 7.1 ships; there is no `typescript` package. To fall back, `bun add -d typescript@rc` and swap `tsrs` for `tsc` in the `check` script. `astro check` and `@astrojs/check` are not used. CI is `.github/workflows/ci.yml`: `bun install --frozen-lockfile` and `bun run verify`. `astro dev` and `astro preview` run as managed background servers when an agent is detected: use `bunx astro preview status | logs | stop` rather than killing processes.
 
 ## Change content
 
-- **Site copy** (name, headline, role line, intro, bio, meta description, contact profiles): `src/content/site.ts`. After changing the name, role or headline, run `bun run build && bun run og`.
+- **Site copy** (name, role line, intro, bio, meta description, contact profiles): `src/content/site.ts`. After changing the name or role, run `bun run build && bun run og`.
 - **Add a project:** `bun run new:work my-project "My Project" feature`, add `src/assets/work/my-project.webp`, edit the new file in `src/content/work/`. Layouts: `feature` (large image, alternating sides, in `order`), `card` (grid under the features), `next` (dashed "coming up" strip, no image needed). The hero footer lists the titles automatically.
+- **Hover clip:** add `preview: /media/<slug>.mp4` to a feature project or a game. Keep it short, muted, under about 2 MB, with the same shape as the cover.
 - **Edit a project:** change its `src/content/work/<slug>.md`. A missing field or bad URL fails `bun run check`.
 - **Remove a project:** delete its `.md` and its image in `src/assets/work/`. Check for references first. The Bible page uses the Bible Reader entry.
 - **Experience and "Also built":** `experience.yaml` and `index.yaml`, one entry per item.
@@ -60,4 +60,12 @@ Bun 1.4.4 is the package manager and script runner (`packageManager` in `package
 
 ## SEO
 
-`tests/seo.test.ts` checks the built `dist/`: title and description length, one canonical, Open Graph and Twitter tags, one `h1` and no skipped heading levels, alt text, JSON-LD, `robots.txt`, the sitemap, and a `noindex` 404. Per-page metadata goes through `src/layouts/Base.astro` props (`title`, `description`, `noindex`). The homepage uses `public/og.png`. Other pages use `public/og/<slug>.jpg`. All share images are 1200 × 630.
+Each page needs a 20 to 60 character title, a 70 to 160 character description, one canonical, one `h1` and alt text on images. Per-page metadata goes through `src/layouts/Base.astro` props (`title`, `description`, `noindex`). The homepage uses `public/og.png`. Other pages use `public/og/<slug>.jpg`. All share images are 1200 × 630.
+
+## Private preview on mini1
+
+<https://portfolio.internal.bryaneaton.dev> serves `dist/` to the tailnet. After a change, `bun run build` updates it. The container is defined in `deploy/internal/`; the DNS record and TLS route are in `~/Documents/homelab/live` (backup from before the route: `~/Documents/homelab/backups/portfolio-20261217/`).
+
+Response headers live in `vercel.json`; `deploy/internal/Caddyfile` repeats them, so change both.
+
+To remove it, run the homelab-deploy skill's `route.py remove portfolio 4110` and follow its private-app steps, then `docker compose -f deploy/internal/compose.yaml down`.

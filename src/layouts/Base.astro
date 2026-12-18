@@ -13,24 +13,28 @@ interface Props {
   description?: string;
   /** Keep a page out of search results (the 404 page). */
   noindex?: boolean;
+  /** Extra structured data for the things a page lists (games, apps). */
+  things?: Record<string, unknown>[];
 }
 const {
   landing,
   title = landing?.title ?? `${site.name} · Software engineer and technical founder`,
   description = landing?.description ?? site.description,
   noindex = false,
+  things = [],
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const homeImage = new URL('/og.png', Astro.site);
 const og = landing ? new URL(`/og${landing.path}.jpg`, Astro.site) : homeImage;
 const siteUrl = Astro.site?.toString();
-const ogAlt = landing?.imageAlt ?? `${site.name}. ${site.headline}`;
+const ogAlt = landing?.imageAlt ?? `${site.name}. ${site.role}`;
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': landing ? 'CollectionPage' : 'WebPage',
+      '@type': landing ? 'CollectionPage' : Astro.url.pathname === '/' ? 'ProfilePage' : 'WebPage',
+      ...(Astro.url.pathname === '/' && { mainEntity: { '@id': `${siteUrl}#person` } }),
       '@id': `${canonical}#page`,
       url: canonical.href,
       name: title,
@@ -57,7 +61,7 @@ const graph = {
       jobTitle: 'Software engineer',
       worksFor: { '@type': 'Organization', name: site.employer.name, url: site.employer.href },
       image: homeImage.href,
-      sameAs: site.profiles.map((p) => p.href),
+      sameAs: [...site.profiles.map((p) => p.href), ...site.alsoAt],
     },
     {
       '@type': 'WebSite',
@@ -67,6 +71,7 @@ const graph = {
       inLanguage: 'en',
       publisher: { '@id': `${siteUrl}#person` },
     },
+    ...things,
   ],
 };
 ---
